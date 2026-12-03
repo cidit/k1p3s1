@@ -47,6 +47,7 @@ namespace button_code
 
     void update()
     {
+        // Serial.println("button update initiated");
         if (button_clicked()) // Au début d'update(), le programme lit si le bouton est appuyé
         {
             if (!_is_debouncing) // Le programme lit si le debounce a été effectué
