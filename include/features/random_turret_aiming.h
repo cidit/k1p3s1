@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <common/hardware.h>
 #include <time.h>
+#include <utils/misc.h>
 
 namespace random_turret_aiming
 {
@@ -53,8 +54,8 @@ namespace random_turret_aiming
   {
     auto distance_0 = abs(_target - (ENCODER_Read(0) - _enco_offset_0));
     auto distance_1 = abs(_target + (ENCODER_Read(1) - _enco_offset_1));
-    ASSERT(!isnan(distance_0), "DISTANCE_0 DEVRAIT JAMAIS ETRE NAN!!!!")
-    ASSERT(!isnan(distance_1), "DISTANCE_1 DEVRAIT JAMAIS ETRE NAN!!!!")
+    ASSERT(!isnan(distance_0), "DISTANCE_0 DEVRAIT JAMAIS ETRE NAN!!!!");
+    ASSERT(!isnan(distance_1), "DISTANCE_1 DEVRAIT JAMAIS ETRE NAN!!!!");
     // PRINT(distance_0)
     // PRINT(distance_1)
     return distance_0 < 35 &&
