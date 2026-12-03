@@ -53,10 +53,10 @@ namespace random_turret_aiming
   {
     auto distance_0 = abs(_target - (ENCODER_Read(0) - _enco_offset_0));
     auto distance_1 = abs(_target + (ENCODER_Read(1) - _enco_offset_1));
-    PRINT(distance_0)
-    PRINT(distance_1)
-            return distance_0 < 35 &&
-        distance_1 < 35;
+    // PRINT(distance_0)
+    // PRINT(distance_1)
+    return distance_0 < 35 &&
+           distance_1 < 35;
   }
 
   void _update_pids_and_motors()
@@ -129,14 +129,15 @@ namespace random_turret_aiming
     Serial.println("FEATURE READY : RANDOM_TURRET_AIMING");
   }
 
-  void update()
+  void update(float angle_box)
   {
-    if (_state == DONE)
+    if (_state == DONE and robot_state::current_state == robot_state::EN_JEU)
     {
+      random_turret_turn(angle_box);
       return;
     }
 
-    if (target_rotation_reached())
+    if (target_rotation_reached() or robot_state::current_state == robot_state::VEILLE)
     {
       // Serial.println("WE DONE YET?");
       _state = DONE;

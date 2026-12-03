@@ -14,13 +14,20 @@ namespace robot_state
     };
 
     RobotState current_state = VEILLE;
+    RobotState _previous_state = VEILLE;
     uint32_t game_start_time = 0;
     uint32_t score = 0;
+
+    void _change_state(RobotState next_state)
+    {
+        _previous_state = current_state;
+        current_state = next_state;
+    }
 
     void game_start()
     {
         Serial.println("Que la partie commence!");
-        current_state = EN_JEU;
+        _change_state(EN_JEU);
         game_start_time = millis();
         score = 0;
     }
@@ -44,13 +51,13 @@ namespace robot_state
         Serial.print("Pointage:\t");
         score = detect_ball::_time_last_ball / 1000;
         Serial.println(score);
-        current_state = FIN_JEU;
+        _change_state(FIN_JEU);
     }
 
     void game_sleep()
     {
         Serial.println("Stop! Le robot entre en veille");
-        current_state = VEILLE;
+        _change_state(VEILLE);
     }
 
     void begin()
