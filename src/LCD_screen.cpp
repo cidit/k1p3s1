@@ -232,13 +232,15 @@ void draw_image(
 void loop() {
     if (millis() % 3000 == 0){
     draw_image(3, 2, frame_a, 0, 6);
-    delay(1000);
-    draw_image(3, 2, frame_b, 0, 6);
-    delay(1000);
-    draw_image(3, 2, frame_c, 0, 6);
-    delay(1000);
     } 
-
+    else if (millis() % 2000 == 0)
+    {
+    draw_image(3, 2, frame_b, 0, 6);
+    }
+    else if (millis() % 1000 == 0)
+    {
+    draw_image(3, 2, frame_c, 0, 6);
+    }
 
     lcd.setCursor(4, 2);
     lcd.write("SCORE :");
