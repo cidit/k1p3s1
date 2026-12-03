@@ -6,6 +6,7 @@
 #include <features/button_code.h>
 #include <features/random_turret_aiming.h>
 #include <features/detect_ball.h>
+#include <features/turret_shooting.h>
 
 uint32_t _time_max = 5000; // Temps max entre les balles pour mettre fin au jeu
 
@@ -45,7 +46,10 @@ void loop()
     button_code::code = 0;
   }
 
-  switch (robot_state::current_state)
+  random_turret_aiming::random_turret_turn(120.0);
+  
+
+/*   switch (robot_state::current_state)
   {
   case robot_state::VEILLE:
     // mettre ce que l'on permet au robot de faire en veille ici
@@ -53,12 +57,11 @@ void loop()
     break;
   case robot_state::EN_JEU:
     // mettre ce que l'on permet au robot de faire en jeu ici
-    Serial.println("Le robot est en jeu");
     random_turret_aiming::update(120.0);
     break;
   case robot_state::FIN_JEU:
     // mettre ce que l'on permet au robot de faire en fin de jeu ici
 
     break;
-  }
+  } */
 }

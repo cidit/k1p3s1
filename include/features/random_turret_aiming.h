@@ -53,6 +53,8 @@ namespace random_turret_aiming
   {
     auto distance_0 = abs(_target - (ENCODER_Read(0) - _enco_offset_0));
     auto distance_1 = abs(_target + (ENCODER_Read(1) - _enco_offset_1));
+    ASSERT(!isnan(distance_0), "DISTANCE_0 DEVRAIT JAMAIS ETRE NAN!!!!")
+    ASSERT(!isnan(distance_1), "DISTANCE_1 DEVRAIT JAMAIS ETRE NAN!!!!")
     // PRINT(distance_0)
     // PRINT(distance_1)
     return distance_0 < 35 &&
@@ -129,11 +131,11 @@ namespace random_turret_aiming
     Serial.println("FEATURE READY : RANDOM_TURRET_AIMING");
   }
 
-  void update(float angle_box)
+  void update(float shooting_arc)
   {
     if (_state == DONE and robot_state::current_state == robot_state::EN_JEU)
     {
-      random_turret_turn(angle_box);
+      random_turret_turn(shooting_arc);
       return;
     }
 
