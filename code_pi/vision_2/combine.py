@@ -150,10 +150,10 @@ def start():
 MODEL_PATH = "code_pi/vision_2/hand_landmarker.task"
 MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
 
-sam2_checkpoint = "C:/Users/rland/Documents/Universite/Session_1/Projet/code/defie_3/k1p3s1/code_pi/vision_2/checkpoints/sam2.1_hiera_tiny.pt"
+sam2_checkpoint = "code_pi/vision_2/checkpoints/sam2.1_hiera_tiny.pt"
 model_cfg = "configs/sam2.1/sam2.1_hiera_t.yaml"
 
-predictor = build_sam2_camera_predictor(model_cfg, sam2_checkpoint, device = 'cpu')
+predictor = build_sam2_camera_predictor(model_cfg, sam2_checkpoint, device = 'cuda')
 
 
 cap = cv2.VideoCapture(0)

@@ -263,7 +263,10 @@ namespace lcd_screen
     {
         lcd.setCursor(4, 2);
         lcd.write("SCORE :");
-        lcd.setCursor(6, 3);
+        if (score<100){lcd.setCursor(7, 3);}
+        if (score<1000){lcd.setCursor(6, 3);}
+        if (score<100000){lcd.setCursor(5, 3);}
+        if (score<10000000){lcd.setCursor(4, 3);}
         lcd.print(score);
     }
 

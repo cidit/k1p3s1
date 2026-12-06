@@ -24,7 +24,7 @@ client.connect((HOST, PORT))
 def get_img():
     data = b""
     payload_size = struct.calcsize("Q")
-    print(payload_size)
+    #print(payload_size)
     while len(data) < payload_size:
         packet =  client.recv(4 * 1024)  # 4K buffer size
         if not packet:
@@ -39,7 +39,12 @@ def get_img():
         data +=  client.recv(4 * 1024)  # 4K buffer size
     frame_data = data[:msg_size]
     data = data[msg_size:]
-    frame = pickle.loads(frame_data)
+    frame = cv2.imdecode(
+    np.frombuffer(frame_data, dtype=np.uint8),
+    cv2.IMREAD_COLOR
+)
+    arr = np.frombuffer(frame_data, dtype=np.uint8)
+    frame = cv2.imdecode(arr, cv2.IMREAD_COLOR)
     return frame
 
 def send_position(position):
@@ -186,10 +191,10 @@ def start():
 MODEL_PATH = "code_pi/vision_2/hand_landmarker.task"
 MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
 
-sam2_checkpoint = "C:/Users/rland/Documents/Universite/Session_1/Projet/code/defie_3/k1p3s1/code_pi/vision_2/checkpoints/sam2.1_hiera_tiny.pt"
+sam2_checkpoint = "code_pi/vision_2/checkpoints/sam2.1_hiera_tiny.pt"
 model_cfg = "configs/sam2.1/sam2.1_hiera_t.yaml"
 
-predictor = build_sam2_camera_predictor(model_cfg, sam2_checkpoint, device = 'cpu')
+predictor = build_sam2_camera_predictor(model_cfg, sam2_checkpoint, device = 'cuda')
 
 
 cap = cv2.VideoCapture(0)
