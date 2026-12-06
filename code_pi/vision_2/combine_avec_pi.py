@@ -23,9 +23,7 @@ client.connect((HOST, PORT))
 
 def get_img():
     data = b""
-    print(1.1)
     payload_size = struct.calcsize("Q")
-    print(1.11)
     print(payload_size)
     while len(data) < payload_size:
         packet =  client.recv(4 * 1024)  # 4K buffer size
@@ -34,18 +32,14 @@ def get_img():
         data += packet
     if not data:
         return
-    print(1.2)
     packed_msg_size = data[:payload_size]
     data = data[payload_size:]
     msg_size = struct.unpack("Q", packed_msg_size)[0]
-    print(1.3)
     while len(data) < msg_size:
         data +=  client.recv(4 * 1024)  # 4K buffer size
     frame_data = data[:msg_size]
     data = data[msg_size:]
-    print(1.4)
     frame = pickle.loads(frame_data)
-    print(1.5)
     return frame
 
 def send_position(position):
@@ -56,19 +50,15 @@ def detect(bbox, first_frame):
     tracking_i = 0
 
     while True:
-        print(1)
         frame = get_img()
         if not frame.any():
             print("break")
             break
-        print(2)
 
         frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
         width, height = frame.shape[:2][::-1]
-        print(3)
         if first_turn:
-            print(4)
             predictor.load_first_frame(first_frame)
             first_turn = False
 
@@ -80,7 +70,6 @@ def detect(bbox, first_frame):
             labels = np.array([1], dtype=np.int32)
 
             _, out_obj_ids, out_mask_logits = predictor.add_new_prompt(frame_idx=ann_frame_idx, obj_id=ann_obj_id, bbox=bbox)
-            print(5)
             send_position("Rien")
 
         else:
@@ -108,7 +97,6 @@ def detect(bbox, first_frame):
             all_mask = cv2.cvtColor(all_mask, cv2.COLOR_HSV2RGB)
             frame = cv2.addWeighted(frame, 1, all_mask, 0.5, 0)
             send_position(width/2 - center[1])
-        print(6)
         cv2.imshow("Target Location Tracker", frame)
         
 
@@ -184,7 +172,6 @@ def start():
                                 if x1 <= hx <= x2 and y1 <= hy <= y2:
                                     print("box : ", x1, y1, x2, y2)
                                     bbox = np.array([[x1, y1], [x2, y2]], dtype=np.float32)
-                                    print(-1)
                                     send_position("Rien")
                                     detect(bbox, rgb_frame)
 
