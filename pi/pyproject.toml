@@ -1,0 +1,12 @@
+[project]
+name = "pi"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.165.2",
+    "gpiozero>=2.0.1.post3",
+    "pyserial>=3.5",
+    "reaktiv>=0.25.0",
+]

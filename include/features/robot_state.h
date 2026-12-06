@@ -24,12 +24,18 @@ namespace robot_state
         current_state = next_state;
     }
 
+
     void game_start()
     {
         Serial.println("Que la partie commence!");
         _change_state(EN_JEU);
         game_start_time = millis();
         score = 0;
+    }
+
+    void skip_to_game()
+    {
+        game_start();
     }
 
     uint32_t time_elapsed()
@@ -49,8 +55,8 @@ namespace robot_state
 
         Serial.println("Partie terminée");
         Serial.print("Pointage:\t");
-        score = detect_ball::_time_last_ball / 1000;
         Serial.println(score);
+
         _change_state(FIN_JEU);
     }
 
@@ -67,6 +73,10 @@ namespace robot_state
 
     void update()
     {
+        if (current_state == EN_JEU)
+        {
+            score++;
+        }
     }
 
 }

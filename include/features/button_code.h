@@ -3,6 +3,8 @@
 #include <Arduino.h>
 #include <features/robot_state.h>
 #include <Bouton.h>
+#include <utils/misc.h>
+#include <features/lcd_screen.h>
 
 namespace button_code
 {
@@ -13,8 +15,8 @@ namespace button_code
         DONE,
     };
 
-    const uint32_t _TIME_FOR_INPUT = 1000;
-    const uint32_t _TIME_FOR_DEBOUNCE = 30;
+    const uint16_t _TIME_FOR_INPUT = 1000;
+    const uint8_t _TIME_FOR_DEBOUNCE = 30;
 
     uint8_t _BUTTON_PIN;
 
@@ -73,6 +75,7 @@ namespace button_code
                 {
                     _is_initializing_input = false;
                     robot_state::game_sleep();
+                    lcd_screen::sleep_screen();
                     _state = READING;
                     // PRINT(_state);
                     code = 1;
