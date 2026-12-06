@@ -1,12 +1,12 @@
 #include <Arduino.h>
 #include <LibRobus.h>
 
-// #include <features/EXEMPLE_SPEED_FEATURE.h>
+#include <features/EXEMPLE_SPEED_FEATURE.h>
 #include <features/robot_state.h>
 #include <features/button_code.h>
 #include <features/random_turret_aiming.h>
 #include <features/detect_ball.h>
-#include <features/turret_shooting.h>
+//#include <features/turret_shooting.h>
 #include <features/lcd_screen.h>
 
 uint32_t _time_max = 5000; // Temps max entre les balles pour mettre fin au jeu
@@ -15,23 +15,22 @@ void setup()
 {
   BoardInit();
   // my_example_speed_feature::begin();
-
-  random_turret_aiming::begin();
-  button_code::begin(13);
+  // random_turret_aiming::begin();
+  // button_code::begin(13);
   lcd_screen::begin();
-  robot_state::skip_to_game();
-  // detect_ball::begin();
+  // robot_state::skip_to_game();
+  //  detect_ball::begin();
 }
 
 auto angle_sum = 0;
 
 void loop()
 {
-
-  
-  robot_state::update();
   lcd_screen::update(robot_state::score);
-  //button_code::update();
+}
+
+// robot_state::update();
+// button_code::update();
 
 /*   if (button_code::_state == button_code::DONE and button_code::code != 0)
   {
@@ -60,4 +59,3 @@ void loop()
   }
   lcd_screen::update();
   random_turret_aiming::random_turret_turn(120.0);  */
-}

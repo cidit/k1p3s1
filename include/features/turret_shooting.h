@@ -75,7 +75,7 @@ namespace turret_shooting
             ESC_D.write(0);
             delay(00);
         }
-        pre_shoot()
+        pre_shoot();
         if (start_time + temp_speed_up > millis() ){
             speed_actuel += 10;
             Serial.print("Vitesse : ");
