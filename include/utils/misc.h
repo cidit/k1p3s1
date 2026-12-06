@@ -30,6 +30,7 @@ using pin_t = uint8_t;
             {                                      \
                 if (millis() % 1000 == 0)          \
                 {                                  \
+                    Serial.print("Assertion error on \"" + String(#condition) + "\". message: ");\
                     Serial.println(error_message); \
                 }                                  \
             }                                      \
