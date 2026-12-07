@@ -11,8 +11,10 @@ void setup()
 
 void loop()
 {
+    auto now = millis();
     pi_comm.refresh();
-    if (millis() % 5000 == 0)
+
+    if (now % 5000 == 0)
     {
         Serial1.println("heartbeat " + String(millis()));
         Serial.println(String(millis()) + "> heartbeat sent");
@@ -20,7 +22,11 @@ void loop()
 
     if (pi_comm.isAvailable())
     {
-        auto msg = pi_comm.getMessage();
-        Serial.println(String(millis()) + "> Got message: " + String(msg));
+        Serial.println(pi_comm.getMessage());
+
+        auto cmd = pi_comm.getCommandString();
+        if (cmd == "right_high") {
+            
+        }
     }
 }
