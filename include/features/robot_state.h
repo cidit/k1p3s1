@@ -13,15 +13,23 @@ namespace robot_state
         FIN_JEU,
     };
 
-    RobotState current_state = VEILLE;
-    RobotState _previous_state = VEILLE;
+    enum GameState
+    {
+        SHOOTING,
+        TURNING,
+    };
+
+    RobotState robot_current_state = VEILLE;
+    RobotState robot_previous_state = VEILLE;
+    GameState game_current_state = SHOOTING;
+    GameState game_previous_state = SHOOTING;
     uint32_t game_start_time = 0;
     uint32_t score = 0;
 
     void _change_state(RobotState next_state)
     {
-        _previous_state = current_state;
-        current_state = next_state;
+        robot_previous_state = robot_current_state;
+        robot_current_state = next_state;
     }
 
 
@@ -40,7 +48,7 @@ namespace robot_state
 
     uint32_t time_elapsed()
     {
-        if (current_state == EN_JEU)
+        if (robot_current_state == EN_JEU)
         {
             return millis() - game_start_time;
         }
@@ -73,7 +81,7 @@ namespace robot_state
 
     void update()
     {
-        if (current_state == EN_JEU)
+        if (robot_current_state == EN_JEU)
         {
             score++;
         }

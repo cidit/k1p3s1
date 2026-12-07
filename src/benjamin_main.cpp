@@ -1,38 +1,37 @@
 #include <Arduino.h>
+#include <LibRobus.h>
 
-const uint8_t BUTTON_PIN = 13;
-const uint32_t TIME_WINDOW = 1000;
-const uint32_t TIME_DEBOUNCE = 30;
+MegaServo ESC1;
+int vitesse_croisiere = 15;
 
-uint8_t code_read(uint8_t pin, uint32_t start) {
-    uint8_t code = 1;
-    bool last = LOW;
-    uint32_t last_change = millis();
+void pente_acceleration(uint8_t v_depart, uint8_t v_fin, int rythme)
+{
+    // envoiUdp("pente d'accélération");
 
-    while (millis() - start < TIME_WINDOW) {
-        bool state = digitalRead(pin);
-
-        if (state != last and millis() - last_change > TIME_DEBOUNCE) {
-            last = state;
-            last_change = millis();
-            if (state == LOW) {code++;}
-        }
+    for (uint8_t i = v_depart; i <= v_fin; i += 10)
+    {
+        ESC1.write(i);
+        delay(rythme);
+        Serial.print("vitesse : ");
+        Serial.println(i);
+        // envoiUdp("Vitesse: " + String(i));
     }
-    return code;
 }
 
-void setup() {
-    Serial.begin(115200);
-    pinMode(BUTTON_PIN, INPUT_PULLUP);
-    Serial.println("ready");
+void setup()
+{
+
+    ESC1.attach(10, 1000, 2000); // Horaire
+    ESC1.write(0);               // Envoie le signal minimum
+
+    delay(5000);
+    Serial.println(F("moteur pret"));
+
+    pente_acceleration(15, vitesse_croisiere, 5000);
 }
 
-void loop() {
-    
-    if (digitalRead(BUTTON_PIN) == LOW) {
-        delay(TIME_DEBOUNCE);
-        uint32_t start = millis();
-        uint8_t code = code_read(BUTTON_PIN, start);
-        Serial.println("Code received : " + String(code));
-    }
+void loop()
+{
+    ESC1.write(vitesse_croisiere);
+    delay(1000);
 }

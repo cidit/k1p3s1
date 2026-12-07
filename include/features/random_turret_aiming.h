@@ -6,6 +6,7 @@
 #include <common/hardware.h>
 #include <time.h>
 #include <utils/misc.h>
+#include <features/robot_state.h>
 
 namespace random_turret_aiming
 {
@@ -14,6 +15,7 @@ namespace random_turret_aiming
     TURNING,
     DONE
   };
+
 
   constexpr float circumference = WHEEL_CIRCUMFERENCE / 1000; // m
   constexpr float dist_roue = WHEEL_DISTANCE / 1000.0;        // m
@@ -134,16 +136,18 @@ namespace random_turret_aiming
 
   void update(float shooting_arc)
   {
-    if (_state == DONE and robot_state::current_state == robot_state::EN_JEU)
+  
+    if (robot_state::game_current_state == robot_state::TURNING and _state == DONE and robot_state::robot_current_state == robot_state::EN_JEU)
     {
       random_turret_turn(shooting_arc);
       return;
     }
 
-    if (target_rotation_reached() or robot_state::current_state == robot_state::VEILLE)
+    if (target_rotation_reached() or robot_state::robot_current_state == robot_state::VEILLE)
     {
       // Serial.println("WE DONE YET?");
       _state = DONE;
+      robot_state::game_current_state = robot_state::SHOOTING;
       MOTOR_SetSpeed(0, 0);
       MOTOR_SetSpeed(1, 0);
       return;
