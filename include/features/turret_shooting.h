@@ -1,13 +1,11 @@
 #pragma once
 #include <Arduino.h>
 #include <LibRobus.h>
-#include <Arduino.h>
 #include <features/robot_state.h>
-
-
 
 namespace turret_shooting
 {
+
     const int esc_g = 11;
     const int esc_d = 10;
     const int servo_b = 9;
@@ -18,79 +16,193 @@ namespace turret_shooting
     MegaServo ESC_G;
     MegaServo ESC_D;
 
+/*     void pente_acceleration(uint8_t v_depart, uint8_t v_fin, int rythme)
+    {
+        // envoiUdp("pente d'accélération");
+
+        for (uint8_t i = v_depart; i <= v_fin; i += 10)
+        {
+            ESC_D.write(i);
+            delay(rythme);
+            Serial.print("vitesse : ");
+            Serial.println(i);
+            // envoiUdp("Vitesse: " + String(i));
+        }
+    } */
+
+
     int angle_open_haut = 160;
     int angle_open_bas = 80;
     int angle_ferme_haut = 100;
     int angle_ferme_bas = 30;
 
-    enum ShooterState {
+    enum ShooterState
+    {
         IDLE,
         PREPARING,
         ACCELERATING,
-        READY_TO_SHOOT, // we have the right speed to shoot
+        READY, // we have the right speed to shoot
         SHOOTING
     };
-    
+
     ShooterState _state = IDLE;
 
-    void lancer(){
-        servoHaut.write(angle_ferme_haut);
-        delay(1000);
-        servoBas.write(angle_open_bas);
-        delay(1000);
-        servoBas.write(angle_ferme_bas);
-        delay(1000);
+    uint32_t _TIME_FOR_PREPARING = 5000;
+    uint32_t _TIME_BETWEEN_INCREASES = 5000;
+    uint32_t _TIME_FOR_READYING = 3000;
+    uint32_t _MAX_FIRE_RATE = 1000;
+
+    int speed_actuel = 0;
+    int target_speed = 15;
+
+    uint32_t _time_at_preparing;
+    uint32_t _time_at_accelerating;
+    uint32_t _time_at_ready;
+
+    // uint32_t _time_at_upper_entry_change;
+    // uint32_t _time_at_lower_entry_change;
+
+    bool _is_ready = false;
+    bool _has_shot = false;
+
+    void _set_speed(int speed)
+    {
+        ESC_D.write(speed);
+        ESC_G.write(speed);
+        Serial.println("Speed set to " + String(speed));
+    }
+/* 
+    void _open_upper_entry()
+    {
         servoHaut.write(angle_open_haut);
-        delay(1000);
+        _time_at_upper_entry_change = millis();
+    }
+    void _open_lower_entry()
+    {
+        servoBas.write(angle_open_bas);
+        _time_at_lower_entry_change = millis();
+    }
+    void _close_upper_entry()
+    {
+        servoHaut.write(angle_ferme_haut);
+        _time_at_upper_entry_change = millis();
+    }
+    void _close_lower_entry()
+    {
+        servoBas.write(angle_ferme_bas);
+        _time_at_lower_entry_change = millis();
+    } */
+
+    void prepare_to_shoot()
+    {
+        _state = PREPARING;
+        speed_actuel = 15;
+        _time_at_preparing = millis();
+        // _open_upper_entry();
+        // _close_lower_entry();
+        _set_speed(0);
     }
 
-    void speed_up(int vitesse = 35){
-        for (int i = 0; i <= vitesse; i += 10)
-        {
-
-        }
+    void ready_to_shoot()
+    {
+        _has_shot = false;
+        //_open_upper_entry();
+        //_close_lower_entry();
+        Serial.println("Robot has closed lower and opened upper");
     }
 
-    void begin(){
-        servoBas.attach(servo_b);
-        servoHaut.attach(servo_h);
-        ESC_G.attach(esc_g);
-        ESC_D.attach(esc_d);
+    void start_shooting()
+    {
+        _state = SHOOTING;
+        // Serial.println("Shoot once");
+    }
+
+    void begin()
+    {
+        // servoBas.attach(servo_b);
+        // servoHaut.attach(servo_h);
+        ESC_G.attach(esc_g, 1000, 2000);
+        ESC_D.attach(esc_d, 1000, 2000);
+        // _open_upper_entry();
+        // _close_lower_entry();
 
         Serial.println("FEATURE READY : TURRET_SHOOTING");
     }
 
-
-    int temp_speed_up = 2000;
-    unsigned long start_time = millis();
-    int speed_actuel;
-    int target_speed = 45;
-    
     void update()
     {
-        if (_state == PREPARING){
-            speed_actuel = 25;
-            ShooterState _state = PREPARING;
-            ESC_G.write(0);
-            ESC_D.write(0);
-            delay(00);
+        if (robot_state::robot_current_state != robot_state::EN_JEU)
+        {
+            _state = IDLE;
+            _set_speed(0);
         }
-        pre_shoot();
-        if (start_time + temp_speed_up > millis() ){
-            speed_actuel += 10;
-            Serial.print("Vitesse : ");
-            Serial.println(speed_actuel);
-            ESC_D.write(speed_actuel);
-            ESC_G.write(speed_actuel);
-            start_time = millis();
+
+        if (_state == IDLE)
+        {
+            if (robot_state::robot_current_state == robot_state::EN_JEU)
+            {
+                Serial.println("Turret is preparing");
+                prepare_to_shoot();
+            }
+            return;
         }
-        if (speed_actuel == target_speed)
 
+        if (_state == PREPARING)
+        {
+            if (millis() - _time_at_preparing > _TIME_FOR_PREPARING)
+            {
+                Serial.println("Turret is accelerating");
 
+                _set_speed(speed_actuel);
+                _time_at_accelerating = millis();
+                _state = ACCELERATING;
+            }
+            return;
+        }
 
+        if (_state == ACCELERATING)
+        {
 
+            if (speed_actuel == target_speed)
+            {
+                _is_ready = true;
+                _time_at_ready = millis();
+                Serial.println("set to millis");
+                speed_actuel = 0; // to block the condition above
+            }
+            else if (millis() - _time_at_accelerating > _TIME_BETWEEN_INCREASES)
+            {
+                Serial.println("Turret has accelerated");
 
-        delay(5000);
-        lancer();
+                speed_actuel += 10;
+                _set_speed(speed_actuel);
+                _time_at_accelerating = millis();
+            }
+
+            if (_is_ready and millis() - _time_at_ready > _TIME_FOR_READYING)
+            {
+                _set_speed(target_speed);
+                Serial.println("Turret is ready to shoot");
+                _state = READY;
+                ready_to_shoot();
+            }
+
+            return;
+        }
+
+        if (_state == READY)
+        {
+            if (robot_state::game_current_state == robot_state::SHOOTING)
+            {
+                start_shooting();
+            }
+
+            return;
+        }
+
+        if (_state == SHOOTING)
+        {
+            return;
+        }
     }
 }
