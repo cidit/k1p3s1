@@ -72,7 +72,7 @@ class SAM2CameraPredictor(SAM2Base):
     @torch.inference_mode()
     def load_first_frame(self, img):
 
-        self.condition_state = self._init_state() ##################################################### Supprimé : offload_video_to_cpu=False, offload_state_to_cpu=False
+        self.condition_state = self._init_state(offload_video_to_cpu=False, offload_state_to_cpu=False) ##################################################### Supprimé : offload_video_to_cpu=False, offload_state_to_cpu=False
         img, width, height = self.perpare_data(img, image_size=self.image_size)
         self.condition_state["images"] = [img]
         self.condition_state["num_frames"] = len(self.condition_state["images"])
@@ -92,8 +92,8 @@ class SAM2CameraPredictor(SAM2Base):
     ###
     def _init_state(
         self,
-        offload_video_to_cpu=True, ####################################################### Modifier False
-        offload_state_to_cpu=True, ####################################################### Modifier False
+        offload_video_to_cpu=False, ####################################################### Modifier False
+        offload_state_to_cpu=False, ####################################################### Modifier False
     ):
         self.condition_state = {}
 
@@ -107,7 +107,7 @@ class SAM2CameraPredictor(SAM2Base):
         self.condition_state["offload_state_to_cpu"] = offload_state_to_cpu
         # the original video height and width, used for resizing final output scores
 
-        self.condition_state["device"] = 'cpu' ################################################################## modification torch.device("cuda") 
+        self.condition_state["device"] = torch.device("cuda") ################################################################## modification torch.device("cuda") 
         if offload_state_to_cpu:
             self.condition_state["storage_device"] = torch.device("cpu")
         else:
@@ -283,7 +283,7 @@ class SAM2CameraPredictor(SAM2Base):
                 prev_out = obj_output_dict["non_cond_frame_outputs"].get(frame_idx)
 
         if prev_out is not None and prev_out["pred_masks"] is not None:
-            prev_sam_mask_logits = prev_out["pred_masks"]  ############################################# modifié : =prev_out["pred_masks"].cuda(non_blocking=True) 
+            prev_sam_mask_logits = prev_out["pred_masks"].cuda(non_blocking=True)   ############################################# modifié : =prev_out["pred_masks"].cuda(non_blocking=True) 
             # Clamp the scale of prev_sam_mask_logits to avoid rare numerical issues.
             prev_sam_mask_logits = torch.clamp(prev_sam_mask_logits, -32.0, 32.0)
         current_out, _ = self._run_single_frame_inference(
@@ -391,7 +391,7 @@ class SAM2CameraPredictor(SAM2Base):
                 prev_out = obj_output_dict["non_cond_frame_outputs"].get(frame_idx)
 
         if prev_out is not None and prev_out["pred_masks"] is not None:
-            prev_sam_mask_logits = prev_out["pred_masks"]         #################################### modifié : out["pred_masks"].cuda(non_blocking=True)
+            prev_sam_mask_logits = prev_out["pred_masks"].cuda(non_blocking=True)         #################################### modifié : out["pred_masks"].cuda(non_blocking=True)
             # Clamp the scale of prev_sam_mask_logits to avoid rare numerical issues.
             prev_sam_mask_logits = torch.clamp(prev_sam_mask_logits, -32.0, 32.0)
         current_out, _ = self._run_single_frame_inference(
@@ -1053,7 +1053,7 @@ class SAM2CameraPredictor(SAM2Base):
         if backbone_out is None:
             # Cache miss -- we will run inference on a single image
             image = (
-                self.condition_state["images"][frame_idx].float().unsqueeze(0) ################################# modif ici : frame_idx].cuda().float().unsqueeze(0)
+                self.condition_state["images"][frame_idx].cuda().float().unsqueeze(0) ################################# modif ici : frame_idx].cuda().float().unsqueeze(0)
             )
             backbone_out = self.forward_image(image)
             # Cache the most recent frame's feature (for repeated interactions with
@@ -1080,7 +1080,7 @@ class SAM2CameraPredictor(SAM2Base):
 
     ###
     def _get_feature(self, img, batch_size):
-        image = img.float().unsqueeze(0) ####################################################################### modifié :  img.cuda().float().unsqueeze(0)
+        image = img.cuda().float().unsqueeze(0) ####################################################################### modifié :  img.cuda().float().unsqueeze(0)
         backbone_out = self.forward_image(image)
         expanded_image = image.expand(batch_size, -1, -1, -1)
         expanded_backbone_out = {
