@@ -109,6 +109,10 @@ namespace robot_state
 
         if (robot_current_state == EN_JEU)
         {
+            if (robot_previous_state != EN_JEU)
+            {
+                robot_previous_state = robot_current_state;
+            }
             if (millis() - _time_since_full > _allowed_empty_time)
             {
                 game_stop();

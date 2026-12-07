@@ -298,28 +298,6 @@ namespace lcd_screen
         }
     }
 
-    void begin()
-    {
-        // Wait for LCD power and controller to stabilize
-        delay(50);
-        // Initialize LCD
-        lcd.begin(16, 4);
-
-        // Clear previous contents
-        lcd.clear();
-
-        // Test that communication works
-        lcd.setCursor(0, 0);
-        lcd.print("LCD INITIALIZED");
-
-        delay(500);
-
-        lcd.clear();
-
-        _state = GAME;
-
-        Serial.println("FEATURE READY : LCD_SCREEN");
-    }
     void display_titlescreen()
     {
         lcd.setCursor(1, 0);
@@ -352,8 +330,8 @@ namespace lcd_screen
         }
     }
     void display_game(uint32_t score)
-    {   
-        lcd.setCursor(5,2);
+    {
+        lcd.setCursor(5, 2);
         lcd.print("SCORE:");
         if (score - _time_to_display_score > 100)
         {
@@ -374,19 +352,20 @@ namespace lcd_screen
         }
         if (score - _time_to_display_milestone > 10000)
         {
-            draw_image(3,2,frame_b,0,6);
+            draw_image(3, 2, frame_b, 0, 6);
         }
         if (score - _time_to_display_milestone > 12000)
         {
-            draw_image(3,2,frame_a,0,6);
+            draw_image(3, 2, frame_a, 0, 6);
             _time_to_display_milestone = millis();
         }
-
     }
-    
-    void display_gameover(uint32_t score){
-        if (millis() - _time_to_display_highscore > 5000){
-            lcd.setCursor(2,2);
+
+    void display_gameover(uint32_t score)
+    {
+        if (millis() - _time_to_display_highscore > 5000)
+        {
+            lcd.setCursor(2, 2);
             lcd.print("SCORE FINAL:");
 
             lcd.setCursor(0, 3);
@@ -403,23 +382,46 @@ namespace lcd_screen
             lcd.setCursor(position, 3);
             lcd.print(score);
         }
-        else{
-        lcd.setCursor(0,0);
-        lcd.print("FIN DE LA PARTIE");
-        draw_image(3,2,frame_c,2,6);
+        else
+        {
+            lcd.setCursor(0, 0);
+            lcd.print("FIN DE LA PARTIE");
+            draw_image(3, 2, frame_c, 2, 6);
         }
-        
+    }
+    void begin()
+    {
+        // Wait for LCD power and controller to stabilize
+        delay(50);
+        // Initialize LCD
+        lcd.begin(16, 4);
 
+        // Clear previous contents
+        lcd.clear();
+
+        // Test that communication works
+        lcd.setCursor(0, 0);
+        lcd.print("LCD INITIALIZED");
+
+        delay(500);
+
+        lcd.clear();
+
+        _state = GAME;
+
+        Serial.println("FEATURE READY : LCD_SCREEN");
     }
     void update(uint32_t score)
     {
         if (_previousstate != _state)
         {
             lcd.clear();
-            if (_state == GAME){
-                draw_image(3,2,frame_a,0,6);
+            if (_state == GAME)
+            {
+                draw_image(3, 2, frame_a, 0, 6);
             }
-            if (_state == FINISHED){
+            if (_state == FINISHED)
+            {
                 _time_to_display_highscore = millis();
             }
             _previousstate = _state;
