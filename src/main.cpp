@@ -7,9 +7,10 @@
 // #include <features/random_turret_aiming.h>
 // #include <features/detect_ball.h>
 #include <features/turret_shooting.h>
+#include <features/sas_control.h>
 // #include <features/lcd_screen.h>
 
-uint32_t _time_max = 5000; // Temps max entre les balles pour mettre fin au jeu
+
 
 void setup()
 {
@@ -20,6 +21,7 @@ void setup()
   // button_code::begin(13);
   // lcd_screen::begin();
   turret_shooting::begin();
+ //sas_control::begin();
   robot_state::skip_to_game();
   // detect_ball::begin();
 }

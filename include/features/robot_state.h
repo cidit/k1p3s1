@@ -1,10 +1,10 @@
 #pragma once
 
 #include <Arduino.h>
-#include <features/detect_ball.h>
 
 namespace robot_state
 {
+    uint32_t _allowed_empty_time = 15000; // Temps max entre les balles pour mettre fin au jeu
 
     enum RobotState
     {
@@ -19,25 +19,50 @@ namespace robot_state
         TURNING,
     };
 
+    enum SASState
+    {
+        EMPTY,
+        FULL,
+    };
+
     RobotState robot_current_state = VEILLE;
     RobotState robot_previous_state = VEILLE;
+
     GameState game_current_state = SHOOTING;
     GameState game_previous_state = SHOOTING;
+
+    SASState sas_current_state = FULL;
+    SASState sas_previous_state = FULL;
+
     uint32_t game_start_time = 0;
     uint32_t score = 0;
 
-    void _change_state(RobotState next_state)
+    uint32_t _time_since_full = 0;
+
+    void _change_robot_state(RobotState next_state)
     {
         robot_previous_state = robot_current_state;
         robot_current_state = next_state;
     }
 
+    void _change_game_state(GameState next_state)
+    {
+        game_previous_state = game_current_state;
+        game_current_state = next_state;
+    }
+
+    void _change_sas_state(SASState next_state)
+    {
+        sas_previous_state = sas_current_state;
+        sas_current_state = next_state;
+    }
 
     void game_start()
     {
         Serial.println("Que la partie commence!");
-        _change_state(EN_JEU);
+        _change_robot_state(EN_JEU);
         game_start_time = millis();
+        _time_since_full = millis();
         score = 0;
     }
 
@@ -65,13 +90,13 @@ namespace robot_state
         Serial.print("Pointage:\t");
         Serial.println(score);
 
-        _change_state(FIN_JEU);
+        _change_robot_state(FIN_JEU);
     }
 
     void game_sleep()
     {
         Serial.println("Stop! Le robot entre en veille");
-        _change_state(VEILLE);
+        _change_robot_state(VEILLE);
     }
 
     void begin()
@@ -81,8 +106,13 @@ namespace robot_state
 
     void update()
     {
+
         if (robot_current_state == EN_JEU)
         {
+            if (millis() - _time_since_full > _allowed_empty_time)
+            {
+                game_stop();
+            }
             score++;
         }
     }

@@ -16,7 +16,7 @@ namespace turret_shooting
     MegaServo ESC_G;
     MegaServo ESC_D;
 
-    void pente_acceleration(uint8_t v_depart, uint8_t v_fin, int rythme)
+/*     void pente_acceleration(uint8_t v_depart, uint8_t v_fin, int rythme)
     {
         // envoiUdp("pente d'accélération");
 
@@ -28,7 +28,9 @@ namespace turret_shooting
             Serial.println(i);
             // envoiUdp("Vitesse: " + String(i));
         }
-    }
+    } */
+
+
     int angle_open_haut = 160;
     int angle_open_bas = 80;
     int angle_ferme_haut = 100;
@@ -48,7 +50,7 @@ namespace turret_shooting
     uint32_t _TIME_FOR_PREPARING = 5000;
     uint32_t _TIME_BETWEEN_INCREASES = 5000;
     uint32_t _TIME_FOR_READYING = 3000;
-    uint32_t _TIME_BETWEEN_ENTRY_CHANGES = 1000;
+    uint32_t _MAX_FIRE_RATE = 1000;
 
     int speed_actuel = 0;
     int target_speed = 15;
@@ -57,8 +59,8 @@ namespace turret_shooting
     uint32_t _time_at_accelerating;
     uint32_t _time_at_ready;
 
-    uint32_t _time_at_upper_entry_change;
-    uint32_t _time_at_lower_entry_change;
+    // uint32_t _time_at_upper_entry_change;
+    // uint32_t _time_at_lower_entry_change;
 
     bool _is_ready = false;
     bool _has_shot = false;
@@ -69,7 +71,7 @@ namespace turret_shooting
         ESC_G.write(speed);
         Serial.println("Speed set to " + String(speed));
     }
-
+/* 
     void _open_upper_entry()
     {
         servoHaut.write(angle_open_haut);
@@ -89,45 +91,40 @@ namespace turret_shooting
     {
         servoBas.write(angle_ferme_bas);
         _time_at_lower_entry_change = millis();
-    }
+    } */
 
     void prepare_to_shoot()
     {
         _state = PREPARING;
         speed_actuel = 15;
         _time_at_preparing = millis();
-        _open_upper_entry();
-        _close_lower_entry();
+        // _open_upper_entry();
+        // _close_lower_entry();
         _set_speed(0);
     }
 
     void ready_to_shoot()
     {
         _has_shot = false;
-        _open_upper_entry();
-        _close_lower_entry();
+        //_open_upper_entry();
+        //_close_lower_entry();
         Serial.println("Robot has closed lower and opened upper");
     }
 
-    void _shoot_once()
+    void start_shooting()
     {
         _state = SHOOTING;
-        Serial.println("Shoot once");
-        _close_upper_entry();
+        // Serial.println("Shoot once");
     }
 
     void begin()
     {
-        servoBas.attach(servo_b);
-        servoHaut.attach(servo_h);
+        // servoBas.attach(servo_b);
+        // servoHaut.attach(servo_h);
         ESC_G.attach(esc_g, 1000, 2000);
         ESC_D.attach(esc_d, 1000, 2000);
-        _open_upper_entry();
-        _close_lower_entry();
-
-        /*         ESC_D.write(0);
-                delay(5000);
-                pente_acceleration(25, 35, 5000); */
+        // _open_upper_entry();
+        // _close_lower_entry();
 
         Serial.println("FEATURE READY : TURRET_SHOOTING");
     }
@@ -187,7 +184,7 @@ namespace turret_shooting
                 _set_speed(target_speed);
                 Serial.println("Turret is ready to shoot");
                 _state = READY;
-                // ready_to_shoot();
+                ready_to_shoot();
             }
 
             return;
@@ -197,7 +194,7 @@ namespace turret_shooting
         {
             if (robot_state::game_current_state == robot_state::SHOOTING)
             {
-                _shoot_once();
+                start_shooting();
             }
 
             return;
@@ -205,21 +202,6 @@ namespace turret_shooting
 
         if (_state == SHOOTING)
         {
-            if (!_has_shot)
-            {
-                if (millis() - _time_at_upper_entry_change > _TIME_BETWEEN_ENTRY_CHANGES) // Checks if enough time has passed since upper entry was closing
-                {
-                    _close_upper_entry();
-                    _open_lower_entry(); // leaves the path open for the ball to slide down and get shot
-                    _has_shot = true;
-                }
-            }
-            else if (millis() - _time_at_lower_entry_change > _TIME_BETWEEN_ENTRY_CHANGES) // checks if enough time has passed since a ball has been shot
-            {
-                ready_to_shoot();
-                // robot_state::game_current_state = robot_state::TURNING;
-            }
-
             return;
         }
     }
