@@ -4,25 +4,25 @@
 #include <features/robot_state.h>
 
 static const int game_start_notes[][3] = {
-    {3951, 150, false}, // B
+    {3951, 100, false}, // B
     {0,16, false},
-    {3951, 150, false},  // B
+    {3951, 100, false},  // B
     {0,16, false},
-    {3951, 150, false}, // B
+    {3951, 100, false}, // B
     {0,16, false},
-    {3951, 150, false},  // B
+    {3951, 100, false},  // B
     {0,16, false},
-    {3520, 150, false},  // A
+    {3520, 100, false},  // A
+    {0,132, false},
+    {3520, 100, false}, // A
+    {0,16, false},
+    {3520, 100, false},  // A
+    {0,16, false},
+    {2960, 100, false}, // F#
+    {0,132, false},
+    {2960, 100, false},  // F#
     {0,180, false},
-    {3520, 150, false}, // A
-    {0,16, false},
-    {3520, 150, false},  // A
-    {0,16, false},
-    {2960, 150, false}, // F#
-    {0,180, false},
-    {2960, 150, false},  // F#
-    {0,180, false},
-    {3520, 650, true},  // A
+    {3520, 300, true},  // A
     {0,16, false}
     };
 
@@ -55,7 +55,7 @@ static const int title_song_notes[][3]={
     {1760, 333, false}, // A
     {1975, 167, false}, // B
     {2349, 500, false}, // D
-    {2960, 2667, true}, // F#
+    {2960, 2667, false}, // F#
     
     {3951, 150, false}, // B
     {0,16, false},
@@ -75,9 +75,9 @@ static const int title_song_notes[][3]={
     {0,180, false},
     {2960, 150, false},  // F#
     {0,180, false},
-    {3520, 667, true},  // A
+    {3520, 667, false},  // A
 
-    {2637, 2333, true}, // E
+    {2637, 2333, false}, // E
 
     {3136, 150, false}, // G
     {0,16, false},
@@ -99,7 +99,7 @@ static const int title_song_notes[][3]={
     {0,180, false},
     {1975, 150, false}, // B
     {0,180, false},
-    {1975, 667, true}, // B
+    {1975, 667, false}, // B
     {0,4333, false},
 
     {1760, 140, false}, // A
@@ -140,7 +140,7 @@ static const int title_song_notes[][3]={
     {3951,150,false}, // B 
     {2960, 140, false},  // F#
     {0,160, false},
-    {3520, 300, true},  // A
+    {3520, 300, false},  // A
 
     {3951,300,false}, // B
     {2960,450,false}, // F#
@@ -171,7 +171,7 @@ static const int title_song_notes[][3]={
     {0,160, false},
     {1975, 140, false}, // B
     {0,160, false},
-    {1975, 667, true}, // B
+    {1975, 667, false}, // B
     {0,4333, false},
     };
 
@@ -312,7 +312,7 @@ namespace buzzer
         }
         void begin()
         {
-            _state = DETECTED;
+            _state = TITLE;
             Serial.println("FEATURE READY : AX_BUZZER");
         }
         void update()

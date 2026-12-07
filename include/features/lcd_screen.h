@@ -252,7 +252,6 @@ namespace lcd_screen
     uint32_t _time_at_face_change;
     uint32_t _time_between_updates = 500;
     uint32_t _time_at_update;
-    bool startup = true;
     uint8_t _frame = 0;
     uint32_t _quicksilver = 0;
     uint32_t _time_to_display_score = 0;
@@ -267,9 +266,13 @@ namespace lcd_screen
     void wake_screen()
     {
         _state = IDLE;
-        startup = true;
     }
-
+    void search_player(){
+        _state = DETECT;
+    }
+    void playing(){
+        _state = GAME;
+    }
     void ending_screen()
     {
         _state = FINISHED;
