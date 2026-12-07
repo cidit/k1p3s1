@@ -35,7 +35,7 @@ namespace pi_comm
         {
             auto command = _comm.getCommandString();
 
-            if (command == "FOUND") {
+            if (command == "OFFSET") {
                 offset = _comm.getArg(0);
                 tracking_state = FOUND;
                 last_command_time = millis();

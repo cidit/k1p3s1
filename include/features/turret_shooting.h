@@ -69,7 +69,7 @@ namespace turret_shooting
     {
         ESC_D.write(speed);
         ESC_G.write(speed);
-        Serial.println("Speed set to " + String(speed));
+        //Serial.println("Speed set to " + String(speed));
     }
 /* 
     void _open_upper_entry()

@@ -1,28 +1,26 @@
 #include <Arduino.h>
 #include <LibRobus.h>
 
-#include <features/EXEMPLE_SPEED_FEATURE.h>
 #include <features/robot_state.h>
-// #include <features/button_code.h>
+#include <features/button_code.h>
 // #include <features/random_turret_aiming.h>
 // #include <features/detect_ball.h>
 #include <features/turret_shooting.h>
 #include <features/sas_control.h>
- #include <features/lcd_screen.h>
+#include <features/lcd_screen.h>
 
 
 
 void setup()
 {
   BoardInit();
-  // my_example_speed_feature::begin();
-  //robot_state::begin();
+  robot_state::begin();
+  button_code::begin(13);
+  lcd_screen::begin();
+  turret_shooting::begin();
+  //sas_control::begin();
   // random_turret_aiming::begin();
-  // button_code::begin(13);
-   lcd_screen::begin();
-  //turret_shooting::begin();
- //sas_control::begin();
-  //robot_state::skip_to_game();
+  // robot_state::skip_to_game();
   // detect_ball::begin();
 }
 
@@ -31,9 +29,10 @@ auto angle_sum = 0;
 void loop()
 {
   //Serial.println("Loop running");
-  //robot_state::update();
-  //turret_shooting::update();
-   lcd_screen::update(robot_state::score);
+  button_code::update();
+  robot_state::update();
+  turret_shooting::update();
+  lcd_screen::update(robot_state::score);
 
   // robot_state::update();
   // turret_shooting::update();

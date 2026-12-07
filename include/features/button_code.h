@@ -37,6 +37,30 @@ namespace button_code
         return digitalRead(_BUTTON_PIN) == LOW;
     }
 
+    void execute_command()
+    {
+        switch (code)
+        {
+        case 0:
+            break;
+        case 1:
+            if (robot_state::robot_previous_state != robot_state::EN_JEU)
+            {
+                robot_state::game_start();
+            }
+            else
+            {
+                Serial.println("stopping game");
+                robot_state::game_stop();
+            }
+            break;
+        case 2:
+            robot_state::game_stop();
+            break;
+        }
+        code = 0;
+    }
+
     void begin(uint8_t pin)
     {
         _BUTTON_PIN = pin;
@@ -79,12 +103,12 @@ namespace button_code
                     _state = READING;
                     // PRINT(_state);
                     code = 1;
-                    // Serial.println("First press entered");
+                    Serial.println("First press entered");
                 }
                 else
                 {
                     code += 1;
-                    // Serial.println("Further press received");
+                    Serial.println("Further press received");
                 }
                 _is_rising_edge = false; // On dit explicitement que le bouton n'en est plus à sa première exécution du même appui (bloque la condition plus haut pour un même appui de bouton)
                 _time_at_this_press = millis();
@@ -101,6 +125,8 @@ namespace button_code
             _is_initializing_input = true;
             _is_debouncing = false;
             _state = DONE;
+            execute_command();
+
             // PRINT(_state);
         }
     }
