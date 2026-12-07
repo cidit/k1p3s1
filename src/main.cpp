@@ -8,6 +8,7 @@
 #include <features/detect_ball.h>
 //#include <features/turret_shooting.h>
 #include <features/lcd_screen.h>
+#include <features/buzzer.h>
 
 uint32_t _time_max = 5000; // Temps max entre les balles pour mettre fin au jeu
 
@@ -18,6 +19,7 @@ void setup()
   // random_turret_aiming::begin();
   // button_code::begin(13);
   lcd_screen::begin();
+  buzzer::begin();
   // robot_state::skip_to_game();
   //  detect_ball::begin();
 }
@@ -27,6 +29,7 @@ auto angle_sum = 0;
 void loop()
 {
   lcd_screen::update(robot_state::score);
+  buzzer::update();
 }
 
 // robot_state::update();

@@ -316,7 +316,7 @@ namespace lcd_screen
 
         lcd.clear();
 
-        _state = FINISHED;
+        _state = GAME;
 
         Serial.println("FEATURE READY : LCD_SCREEN");
     }
@@ -386,8 +386,8 @@ namespace lcd_screen
     
     void display_gameover(uint32_t score){
         if (millis() - _time_to_display_highscore > 5000){
-            lcd.setCursor(4,2);
-            lcd.print("FINAL SCORE:");
+            lcd.setCursor(2,2);
+            lcd.print("SCORE FINAL:");
 
             lcd.setCursor(0, 3);
 
@@ -405,7 +405,7 @@ namespace lcd_screen
         }
         else{
         lcd.setCursor(0,0);
-        lcd.print("GAME OVER");
+        lcd.print("FIN DE LA PARTIE");
         draw_image(3,2,frame_c,2,6);
         }
         
