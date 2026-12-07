@@ -19,7 +19,7 @@ void setup()
   // random_turret_aiming::begin();
   // button_code::begin(13);
   lcd_screen::begin();
-  buzzer::begin();
+  //buzzer::begin();
   // robot_state::skip_to_game();
   //  detect_ball::begin();
 }
@@ -29,7 +29,7 @@ auto angle_sum = 0;
 void loop()
 {
   lcd_screen::update(robot_state::score);
-  buzzer::update();
+  //buzzer::update();
 }
 
 // robot_state::update();
