@@ -246,7 +246,7 @@ namespace lcd_screen
     };
 
     State _state = IDLE;
-    State _previousstate = _state;
+    State _previousstate = OFF;
 
     uint32_t _time_between_faces = 1000;
     uint32_t _time_at_face_change;
@@ -317,9 +317,7 @@ namespace lcd_screen
 
         delay(500);
 
-        lcd.clear();
-
-        _state = GAME;
+        _state = IDLE;
 
         Serial.println("FEATURE READY : LCD_SCREEN");
     }
@@ -385,8 +383,7 @@ namespace lcd_screen
             _time_to_display_milestone = millis();
         }
 
-    }
-    
+    } 
     void display_gameover(uint32_t score){
         if (millis() - _time_to_display_highscore > 5000){
             lcd.setCursor(2,2);
@@ -436,14 +433,14 @@ namespace lcd_screen
         case DETECT:
             if (millis() - _quicksilver > 500)
             {
+                display_detect();
                 _frame++;
                 _quicksilver = millis();
                 if (_frame == 4)
                 {
                     _frame = 0;
                 }
-            }
-            display_detect();
+            };
             break;
 
         case IDLE:
@@ -459,5 +456,6 @@ namespace lcd_screen
             break;
         }
     }
+
 
 }

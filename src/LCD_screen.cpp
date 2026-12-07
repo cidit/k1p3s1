@@ -1,7 +1,7 @@
 #include <Arduino.h>
 #include <LiquidCrystal.h>
 
-LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+LiquidCrystal lcd(22, 23, 24, 25, 26, 27);
 
 #pragma region gameplay_data
 byte po_0x0a[8] = {
@@ -392,6 +392,7 @@ void setup() {
 
     lcd.begin(16, 4);
     lcd.clear();
+    lcd.print("AVANCE");
 }
 
 void draw_image(
@@ -416,10 +417,9 @@ void draw_image(
     }
 }
 void loop() {
-    //Serial.println("CACA");
+    Serial.println("CACA");
     lcd.setCursor(5, 0);
-    lcd.createChar(0, cloud_2xa);
-    lcd.write(byte(0));
+    lcd.print("CACA");
 
 }
 
