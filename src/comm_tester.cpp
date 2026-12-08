@@ -22,11 +22,11 @@ void loop()
 
     if (pi_comm.isAvailable())
     {
-        Serial.println(pi_comm.getMessage());
+        Serial.println("got message: " + pi_comm.getMessage());
 
-        auto cmd = pi_comm.getCommandString();
-        if (cmd == "right_high") {
+        // auto cmd = pi_comm.getCommandString();
+        // if (cmd == "right_high") {
             
-        }
+        // }
     }
 }

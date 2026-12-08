@@ -14,6 +14,7 @@ namespace pi_comm
     };
     
     Decodeur _comm(&Serial1);
+    
     TrackingState tracking_state = LOST;
     uint32_t last_command_time = 0;
     float offset = 0;
@@ -35,7 +36,7 @@ namespace pi_comm
         {
             auto command = _comm.getCommandString();
 
-            if (command == "FOUND") {
+            if (command == "OFFSET") {
                 offset = _comm.getArg(0);
                 tracking_state = FOUND;
                 last_command_time = millis();
