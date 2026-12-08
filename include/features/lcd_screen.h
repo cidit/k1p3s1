@@ -302,27 +302,28 @@ namespace lcd_screen
     }
 
     void begin()
-    {
+    {   
+        Serial.begin(115200);
         // Wait for LCD power and controller to stabilize
         delay(50);
         // Initialize LCD
         lcd.begin(16, 4);
 
         // Clear previous contents
-        lcd.clear();
 
         // Test that communication works
         lcd.setCursor(0, 0);
         lcd.print("LCD INITIALIZED");
 
-        delay(500);
+        delay(50);
 
-        _state = IDLE;
+        _state = DETECT;
+        lcd.clear();
 
         Serial.println("FEATURE READY : LCD_SCREEN");
     }
     void display_titlescreen()
-    {
+    {   
         lcd.setCursor(1, 0);
         lcd.print("PONG FU PANDA");
         lcd.setCursor(2, 2);
@@ -410,28 +411,6 @@ namespace lcd_screen
             draw_image(3, 2, frame_c, 2, 6);
         }
     }
-    void begin()
-    {
-        // Wait for LCD power and controller to stabilize
-        delay(50);
-        // Initialize LCD
-        lcd.begin(16, 4);
-
-        // Clear previous contents
-        lcd.clear();
-
-        // Test that communication works
-        lcd.setCursor(0, 0);
-        lcd.print("LCD INITIALIZED");
-
-        delay(500);
-
-        lcd.clear();
-
-        _state = GAME;
-
-        Serial.println("FEATURE READY : LCD_SCREEN");
-    }
     void update(uint32_t score)
     {
         if (_previousstate != _state)
@@ -479,6 +458,4 @@ namespace lcd_screen
             break;
         }
     }
-
-
 }

@@ -392,7 +392,6 @@ void setup() {
 
     lcd.begin(16, 4);
     lcd.clear();
-    lcd.print("AVANCE");
 }
 
 void draw_image(
@@ -417,9 +416,8 @@ void draw_image(
     }
 }
 void loop() {
-    Serial.println("CACA");
-    lcd.setCursor(5, 0);
-    lcd.print("CACA");
+    lcd.setCursor(3, 0);
+    lcd.print("TEST ECRAN");
 
 }
 

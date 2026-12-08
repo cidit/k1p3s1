@@ -14,10 +14,10 @@
 void setup()
 {
   BoardInit();
-  robot_state::begin();
-  button_code::begin(13);
+  //robot_state::begin();
+  //button_code::begin(13);
   lcd_screen::begin();
-  turret_shooting::begin();
+  //turret_shooting::begin();
   //sas_control::begin();
   // random_turret_aiming::begin();
   // robot_state::skip_to_game();
@@ -29,10 +29,10 @@ auto angle_sum = 0;
 void loop()
 {
   //Serial.println("Loop running");
-  button_code::update();
-  robot_state::update();
-  turret_shooting::update();
-  lcd_screen::update(robot_state::score);
+  //button_code::update();
+  //robot_state::update();
+  //turret_shooting::update();
+  lcd_screen::update(0);
 
   // robot_state::update();
   // turret_shooting::update();
