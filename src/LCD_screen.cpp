@@ -1,9 +1,10 @@
+
 #include <Arduino.h>
+#include <LibRobus.h>
 #include <LiquidCrystal.h>
 
 LiquidCrystal lcd(22, 23, 24, 25, 26, 27);
-
-#pragma region gameplay_data
+#pragma region PO_DATA
 byte po_0x0a[8] = {
     0b00110,
     0b00110,
@@ -12,8 +13,7 @@ byte po_0x0a[8] = {
     0b01001,
     0b01010,
     0b10010,
-    0b10001
-};
+    0b10001};
 byte po_0x1a[8] = {
     0b00100,
     0b11111,
@@ -22,8 +22,7 @@ byte po_0x1a[8] = {
     0b10001,
     0b11011,
     0b01010,
-    0b10001
-};
+    0b10001};
 byte po_0x2a[8] = {
     0b01100,
     0b01100,
@@ -32,8 +31,7 @@ byte po_0x2a[8] = {
     0b10010,
     0b01010,
     0b01001,
-    0b10001
-};
+    0b10001};
 byte po_1x0a[8] = {
     0b10000,
     0b01010,
@@ -42,8 +40,7 @@ byte po_1x0a[8] = {
     0b00011,
     0b00000,
     0b00000,
-    0b00000
-};
+    0b00000};
 byte po_1x1a[8] = {
     0b11111,
     0b01110,
@@ -52,8 +49,7 @@ byte po_1x1a[8] = {
     0b00000,
     0b11111,
     0b00000,
-    0b00000
-};
+    0b00000};
 byte po_1x2a[8] = {
     0b00001,
     0b01010,
@@ -62,9 +58,7 @@ byte po_1x2a[8] = {
     0b11000,
     0b00000,
     0b00000,
-    0b00000
-};
-
+    0b00000};
 byte po_0x0b[8] = {
     0b00110,
     0b00110,
@@ -73,8 +67,7 @@ byte po_0x0b[8] = {
     0b01001,
     0b01010,
     0b10010,
-    0b10001
-};
+    0b10001};
 byte po_0x1b[8] = {
     0b00100,
     0b11111,
@@ -83,8 +76,7 @@ byte po_0x1b[8] = {
     0b10001,
     0b01010,
     0b01010,
-    0b10001
-};
+    0b10001};
 byte po_0x2b[8] = {
     0b01100,
     0b01100,
@@ -93,8 +85,7 @@ byte po_0x2b[8] = {
     0b10010,
     0b01010,
     0b01001,
-    0b10001
-};
+    0b10001};
 byte po_1x0b[8] = {
     0b10000,
     0b10000,
@@ -103,8 +94,7 @@ byte po_1x0b[8] = {
     0b00100,
     0b00011,
     0b00000,
-    0b00000
-};
+    0b00000};
 byte po_1x1b[8] = {
     0b11111,
     0b01110,
@@ -113,8 +103,7 @@ byte po_1x1b[8] = {
     0b01110,
     0b00000,
     0b11111,
-    0b00000
-};
+    0b00000};
 byte po_1x2b[8] = {
     0b00001,
     0b00001,
@@ -123,9 +112,7 @@ byte po_1x2b[8] = {
     0b00100,
     0b11000,
     0b00000,
-    0b00000
-};
-
+    0b00000};
 byte po_0x0c[8] = {
     0b00110,
     0b00110,
@@ -134,8 +121,7 @@ byte po_0x0c[8] = {
     0b01001,
     0b01011,
     0b10010,
-    0b10001
-};
+    0b10001};
 byte po_0x1c[8] = {
     0b00100,
     0b11111,
@@ -144,8 +130,7 @@ byte po_0x1c[8] = {
     0b10001,
     0b01010,
     0b01010,
-    0b10001
-};
+    0b10001};
 byte po_0x2c[8] = {
     0b01100,
     0b01100,
@@ -154,8 +139,7 @@ byte po_0x2c[8] = {
     0b10010,
     0b11010,
     0b01001,
-    0b10001
-};
+    0b10001};
 byte po_1x0c[8] = {
     0b10000,
     0b01000,
@@ -164,8 +148,7 @@ byte po_1x0c[8] = {
     0b00011,
     0b00000,
     0b00000,
-    0b00000
-};
+    0b00000};
 byte po_1x1c[8] = {
     0b11111,
     0b01110,
@@ -174,8 +157,7 @@ byte po_1x1c[8] = {
     0b10001,
     0b11111,
     0b00000,
-    0b00000
-};
+    0b00000};
 byte po_1x2c[8] = {
     0b00001,
     0b00010,
@@ -184,240 +166,295 @@ byte po_1x2c[8] = {
     0b11000,
     0b00000,
     0b00000,
-    0b00000
-};
-#pragma endregion gameplay_data
+    0b00000};
 
-#pragma region title_screen_Data
-byte cloud_2xa[] = {
-  B00000,
-  B10000,
-  B01000,
-  B01100,
-  B10010,
-  B00001,
-  B00001,
-  B11110
-};
-byte cloud_2xb[] = {
-  B00000,
-  B00000,
-  B10000,
-  B11000,
-  B00100,
-  B00010,
-  B00010,
-  B11100
-};
-byte cloud_2xc[] = {
-  B00000,
-  B00000,
-  B00000,
-  B10000,
-  B01000,
-  B00100,
-  B00100,
-  B11000
-};
-byte cloud_2xd[] = {
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B10000,
-  B01000,
-  B01000,
-  B10000
-};
-byte cloud_2xe[] = {
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B10000,
-  B10000,
-  B00000
-};
-byte cloud_2xf[] = {
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000
-};
-byte cloud_1xa[] = {
-  B00001,
-  B00010,
-  B01100,
-  B10010,
-  B10000,
-  B01000,
-  B01111,
-  B00000
-};
-byte cloud_1xb[] = {
-  B00011,
-  B00100,
-  B11000,
-  B00100,
-  B00000,
-  B10000,
-  B11111,
-  B00000
-};
-byte cloud_1xc[] = {
-  B00111,
-  B01000,
-  B10000,
-  B01000,
-  B00001,
-  B00000,
-  B11111,
-  B00000
-};
-byte cloud_1xd[] = {
-  B01110,
-  B10001,
-  B00001,
-  B10001,
-  B00010,
-  B00000,
-  B11111,
-  B00000
-};
-byte cloud_1xe[] = {
-  B11100,
-  B10010,
-  B00011,
-  B00010,
-  B00100,
-  B00000,
-  B11111,
-  B00000
-};
-byte cloud_1xf[] = {
-  B11000,
-  B00100,
-  B00110,
-  B00101,
-  B01000,
-  B00000,
-  B11111,
-  B00000
-};
-byte cloud_0xa[] = {
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000
-};
-byte cloud_0xb[] = {
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00000
-};
-byte cloud_0xc[] = {
-  B00000,
-  B00000,
-  B00000,
-  B00000,
-  B00001,
-  B00001,
-  B00000,
-  B00000
-};
-byte cloud_0xd[] = {
-  B00000,
-  B00000,
-  B00000,
-  B00001,
-  B00010,
-  B00010,
-  B00001,
-  B00001
-};
-byte cloud_0xe[] = {
-  B00000,
-  B00000,
-  B00000,
-  B00011,
-  B00100,
-  B00100,
-  B00010,
-  B00011
-};
-byte cloud_0xf[] = {
-  B00000,
-  B00000,
-  B00001,
-  B00110,
-  B01001,
-  B01000,
-  B00100,
-  B00111
-};
-
-#pragma endregion title_screen_Data
-
-
-byte* frame_a[] = {
+byte *frame_a[] = {
     po_0x0a, po_0x1a, po_0x2a,
-    po_1x0a, po_1x1a, po_1x2a
-};
-byte* frame_b[] = {
+    po_1x0a, po_1x1a, po_1x2a};
+byte *frame_b[] = {
     po_0x0b, po_0x1b, po_0x2b,
-    po_1x0b, po_1x1b, po_1x2b
-};
-byte* frame_c[] = {
+    po_1x0b, po_1x1b, po_1x2b};
+byte *frame_c[] = {
     po_0x0c, po_0x1c, po_0x2c,
-    po_1x0c, po_1x1c, po_1x2c
-};
-int score = 0;
+    po_1x0c, po_1x1c, po_1x2c};
+#pragma endregion PO_DATA
+#pragma region LOADING_DATA
+byte loading_0x0[8] = {
+    0b00000,
+    0b00000,
+    0b00011,
+    0b00111,
+    0b01111,
+    0b11110,
+    0b11100,
+    0b11000};
+byte loading_1x0[8] = {
+    0b00000,
+    0b00000,
+    0b11000,
+    0b11100,
+    0b11110,
+    0b01111,
+    0b00111,
+    0b00011};
+byte loading_0x1[8] = {
+    0b11000,
+    0b11100,
+    0b11110,
+    0b01111,
+    0b00111,
+    0b00011,
+    0b00000,
+    0b00000};
+byte loading_1x1[8] = {
+    0b00011,
+    0b00111,
+    0b01111,
+    0b11110,
+    0b11100,
+    0b11000,
+    0b00000,
+    0b00000};
+byte empty[8] = {
+    0b00000,
+    0b00000,
+    0b00000,
+    0b00000,
+    0b00000,
+    0b00000,
+    0b00000,
+    0b00000};
+byte *loading_frame_a[] = {
+    empty, loading_1x0, loading_0x1, loading_1x1};
+byte *loading_frame_b[] = {
+    loading_0x0, empty, loading_0x1, loading_1x1};
+byte *loading_frame_c[] = {
+    loading_0x0, loading_1x0, loading_0x1, empty};
+byte *loading_frame_d[] = {
+    loading_0x0, loading_1x0, empty, loading_1x1};
+#pragma endregion LOADING_DATA
 
-void setup() {
-    Serial.begin(115200);  // Initialize serial communication
+    enum State
+    {
+        OFF,
+        IDLE,
+        DETECT,
+        GAME,
+        FINISHED
+    };
 
-    lcd.begin(16, 4);
-    lcd.clear();
-}
+    State _state = IDLE;
+    State _previousstate = OFF;
 
-void draw_image(
-    int width,
-    int height,
-    byte* data[],
-    int position_y,
-    int position_x
-) {
-    int total = width * height;
+    uint32_t _time_between_faces = 1000;
+    uint32_t _time_at_face_change;
+    uint32_t _time_between_updates = 500;
+    uint32_t _time_at_update;
+    uint8_t _frame = 0;
+    uint32_t _quicksilver = 0;
+    uint32_t _time_to_display_score = 0;
+    uint32_t _time_to_display_milestone = 0;
+    uint32_t _time_to_display_highscore = 0;
 
-    for (int i = 0; i < total; i++) {
-        int slot = i;  // One CGRAM slot per glyph
-
-        lcd.createChar(slot, data[i]);
-
-        int x = position_x + (i % width);
-        int y = position_y + (i / width);
-
-        lcd.setCursor(x, y);
-        lcd.write(byte(slot));
+    void sleep_screen()
+    {
+        _state = IDLE;
     }
-}
-void loop() {
-    lcd.setCursor(3, 0);
-    lcd.print("TEST ECRAN");
 
-}
+    void wake_screen()
+    {
+        _state = IDLE;
+    }
+    void search_player(){
+        _state = DETECT;
+    }
+    void playing(){
+        _state = GAME;
+    }
+    void ending_screen()
+    {
+        _state = FINISHED;
+    }
+
+    void draw_image(
+        int width,
+        int height,
+        byte *data[],
+        int position_y,
+        int position_x)
+    {
+        int total = width * height;
+
+        for (int i = 0; i < total; i++)
+        {
+            int slot = i; // One CGRAM slot per glyph
+
+            lcd.createChar(slot, data[i]);
+
+            int x = position_x + (i % width);
+            int y = position_y + (i / width);
+
+            lcd.setCursor(x, y);
+            lcd.write(byte(slot));
+        }
+    }
+
+    void setup()
+    {   
+        Serial.begin(115200);
+        // Wait for LCD power and controller to stabilize
+        delay(50);
+        // Initialize LCD
+        lcd.begin(16, 4);
+
+        // Clear previous contents
+
+        // Test that communication works
+        lcd.setCursor(0, 0);
+        lcd.print("LCD INITIALIZED");
+
+        delay(50);
+
+        _state = IDLE;
+        lcd.clear();
+
+        Serial.println("FEATURE READY : LCD_SCREEN");
+    }
+    void display_titlescreen()
+    {   
+        lcd.setCursor(1, 0);
+        lcd.print("PONG FU PANDA");
+        lcd.setCursor(2, 2);
+        lcd.print("APPUYEZ SUR");
+        lcd.setCursor(3, 3);
+        lcd.print("LE BOUTON!");
+    }
+    void display_detect()
+    {
+        lcd.setCursor(2, 0);
+        lcd.print("RECHERCHE DU");
+        lcd.setCursor(5, 1);
+        lcd.print("JOUEUR");
+        switch (_frame)
+        {
+        case 0:
+            draw_image(2, 2, loading_frame_a, 2, 7);
+            break;
+        case 1:
+            draw_image(2, 2, loading_frame_b, 2, 7);
+            break;
+        case 2:
+            draw_image(2, 2, loading_frame_c, 2, 7);
+            break;
+        case 3:
+            draw_image(2, 2, loading_frame_d, 2, 7);
+            break;
+        }
+    }
+    void display_game(uint32_t score)
+    {
+        lcd.setCursor(5, 2);
+        lcd.print("SCORE:");
+        if (score - _time_to_display_score > 100)
+        {
+            lcd.setCursor(0, 3);
+
+            // Clear the row
+            lcd.print("                ");
+
+            // Calculate number of digits
+            int digits = String(score).length();
+
+            // Center horizontally
+            int position = (16 - digits) / 2;
+
+            lcd.setCursor(position, 3);
+            lcd.print(score);
+            _time_to_display_score = score;
+        }
+        if (score - _time_to_display_milestone > 10000)
+        {
+            draw_image(3, 2, frame_b, 0, 6);
+
+        }
+        if (score - _time_to_display_milestone > 12000)
+        {
+            draw_image(3, 2, frame_a, 0, 6);
+            _time_to_display_milestone = millis();
+        }
+
+    } 
+    void display_gameover(uint32_t score){
+        if (millis() - _time_to_display_highscore > 5000){
+            lcd.setCursor(2,2);
+            lcd.print("SCORE FINAL:");
+
+            lcd.setCursor(0, 3);
+
+            // Clear the row
+            lcd.print("                ");
+
+            // Calculate number of digits
+            int digits = String(score).length();
+
+            // Center horizontally
+            int position = (16 - digits) / 2;
+
+            lcd.setCursor(position, 3);
+            lcd.print(score);
+        }
+        else
+        {
+            lcd.setCursor(0, 0);
+            lcd.print("FIN DE LA PARTIE");
+            draw_image(3, 2, frame_c, 2, 6);
+        }
+    }
+    void loop()
+    {   
+        if (_previousstate != _state)
+        {
+            lcd.clear();
+            if (_state == GAME)
+            {
+                draw_image(3, 2, frame_a, 0, 6);
+            }
+            if (_state == FINISHED)
+            {
+                _time_to_display_highscore = millis();
+            }
+            _previousstate = _state;
+        }
+
+        switch (_state)
+        {
+        case OFF:
+            break;
+
+        case DETECT:
+            if (millis() - _quicksilver > 500)
+            {
+                display_detect();
+                _frame++;
+                _quicksilver = millis();
+                if (_frame == 4)
+                {
+                    _frame = 0;
+                }
+            };
+            break;
+
+        case IDLE:
+            display_titlescreen();
+            break;
+
+        case GAME:
+            display_game(12345);
+            break;
+
+        case FINISHED:
+            display_gameover(12345);
+            break;
+        }
+    }
 

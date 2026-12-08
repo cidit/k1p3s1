@@ -8,17 +8,19 @@
 #include <features/turret_shooting.h>
 #include <features/sas_control.h>
 #include <features/lcd_screen.h>
+//#include <features/buzzer.h>
 
 
 
 void setup()
 {
   BoardInit();
-  // lcd_screen::begin();
+  lcd_screen::begin();
   robot_state::begin();
   button_code::begin(13);
   turret_shooting::begin(11, 10);
   sas_control::begin(34, 35);
+  //buzzer::begin();
   // random_turret_aiming::begin();
   //robot_state::skip_to_game();
 }
@@ -33,10 +35,9 @@ void loop()
   robot_state::update();
   sas_control::update();
   turret_shooting::update();
-  // lcd_screen::update(robot_state::score);
+  lcd_screen::update(robot_state::score);
+  //buzzer::update();
 
-  // robot_state::update();
-  // turret_shooting::update();
 /*   robot_state::update();
   button_code::update();
 

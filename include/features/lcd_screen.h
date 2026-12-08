@@ -3,6 +3,8 @@
 #include <LibRobus.h>
 #include <LiquidCrystal.h>
 #include <features/robot_state.h>
+#include <features/pi_comm.h>
+#include <features/buzzer.h>
 
 LiquidCrystal lcd(22, 23, 24, 25, 26, 27);
 #pragma region PO_DATA
@@ -377,6 +379,8 @@ namespace lcd_screen
         if (score - _time_to_display_milestone > 10000)
         {
             draw_image(3, 2, frame_b, 0, 6);
+            buzzer::checkpoint_sfx();
+
         }
         if (score - _time_to_display_milestone > 12000)
         {
@@ -412,7 +416,24 @@ namespace lcd_screen
         }
     }
     void update(uint32_t score)
-    {
+    {   
+        switch (robot_state::robot_current_state)
+        {
+            case robot_state::VEILLE:
+                wake_screen();
+                break;
+
+            case robot_state::EN_JEU:
+                playing();
+                break;
+
+            case robot_state::FIN_JEU:
+                ending_screen();
+                break;
+        }
+        if (pi_comm::tracking_state == pi_comm::LOST and _state == GAME){
+                search_player();
+        }
         if (_previousstate != _state)
         {
             lcd.clear();
