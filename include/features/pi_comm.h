@@ -14,6 +14,7 @@ namespace pi_comm
     };
     
     Decodeur _comm(&Serial1);
+    
     TrackingState tracking_state = LOST;
     uint32_t last_command_time = 0;
     float offset = 0;
