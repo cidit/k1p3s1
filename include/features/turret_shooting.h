@@ -8,11 +8,7 @@ namespace turret_shooting
 
     const int esc_g = 11;
     const int esc_d = 10;
-    const int servo_b = 9;
-    const int servo_h = 6;
 
-    MegaServo servoBas;
-    MegaServo servoHaut;
     MegaServo ESC_G;
     MegaServo ESC_D;
 
@@ -29,12 +25,6 @@ namespace turret_shooting
             // envoiUdp("Vitesse: " + String(i));
         }
     } */
-
-
-    int angle_open_haut = 160;
-    int angle_open_bas = 80;
-    int angle_ferme_haut = 100;
-    int angle_ferme_bas = 30;
 
     enum ShooterState
     {
@@ -117,7 +107,7 @@ namespace turret_shooting
         // Serial.println("Shoot once");
     }
 
-    void begin()
+    void begin(uint8_t esc_g, uint8_t esc_d)
     {
         // servoBas.attach(servo_b);
         // servoHaut.attach(servo_h);

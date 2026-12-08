@@ -21,8 +21,8 @@ namespace robot_state
 
     enum SASState
     {
-        EMPTY,
-        FULL,
+        READY,
+        BUSY,
     };
 
     RobotState robot_current_state = VEILLE;
@@ -31,8 +31,8 @@ namespace robot_state
     GameState game_current_state = SHOOTING;
     GameState game_previous_state = SHOOTING;
 
-    SASState sas_current_state = FULL;
-    SASState sas_previous_state = FULL;
+    SASState sas_current_state = READY;
+    SASState sas_previous_state = READY;
 
     uint32_t game_start_time = 0;
     uint32_t score = 0;
