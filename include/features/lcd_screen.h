@@ -3,6 +3,8 @@
 #include <LibRobus.h>
 #include <LiquidCrystal.h>
 #include <features/robot_state.h>
+#include <features/pi_comm.h>
+#include <features/buzzer.h>
 
 LiquidCrystal lcd(22, 23, 24, 25, 26, 27);
 #pragma region PO_DATA
@@ -302,27 +304,28 @@ namespace lcd_screen
     }
 
     void begin()
-    {
+    {   
+        Serial.begin(115200);
         // Wait for LCD power and controller to stabilize
         delay(50);
         // Initialize LCD
         lcd.begin(16, 4);
 
         // Clear previous contents
-        lcd.clear();
 
         // Test that communication works
         lcd.setCursor(0, 0);
         lcd.print("LCD INITIALIZED");
 
-        delay(500);
+        delay(50);
 
-        _state = IDLE;
+        _state = DETECT;
+        lcd.clear();
 
         Serial.println("FEATURE READY : LCD_SCREEN");
     }
     void display_titlescreen()
-    {
+    {   
         lcd.setCursor(1, 0);
         lcd.print("PONG FU PANDA");
         lcd.setCursor(2, 2);
@@ -376,6 +379,8 @@ namespace lcd_screen
         if (score - _time_to_display_milestone > 10000)
         {
             draw_image(3, 2, frame_b, 0, 6);
+            buzzer::checkpoint_sfx();
+
         }
         if (score - _time_to_display_milestone > 12000)
         {
@@ -410,30 +415,25 @@ namespace lcd_screen
             draw_image(3, 2, frame_c, 2, 6);
         }
     }
-    void begin()
-    {
-        // Wait for LCD power and controller to stabilize
-        delay(50);
-        // Initialize LCD
-        lcd.begin(16, 4);
-
-        // Clear previous contents
-        lcd.clear();
-
-        // Test that communication works
-        lcd.setCursor(0, 0);
-        lcd.print("LCD INITIALIZED");
-
-        delay(500);
-
-        lcd.clear();
-
-        _state = GAME;
-
-        Serial.println("FEATURE READY : LCD_SCREEN");
-    }
     void update(uint32_t score)
-    {
+    {   
+        switch (robot_state::robot_current_state)
+        {
+            case robot_state::VEILLE:
+                wake_screen();
+                break;
+
+            case robot_state::EN_JEU:
+                playing();
+                break;
+
+            case robot_state::FIN_JEU:
+                ending_screen();
+                break;
+        }
+        if (pi_comm::tracking_state == pi_comm::LOST and _state == GAME){
+                search_player();
+        }
         if (_previousstate != _state)
         {
             lcd.clear();
@@ -479,6 +479,4 @@ namespace lcd_screen
             break;
         }
     }
-
-
 }

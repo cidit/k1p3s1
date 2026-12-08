@@ -1,181 +1,183 @@
+
 #pragma once
 #include <Arduino.h>
 #include <LibRobus.h>
 #include <features/robot_state.h>
+#include <features/pi_comm.h>
 
 static const int game_start_notes[][3] = {
-    {3951, 100, false}, // B
+    {3951, 100, false},
     {0,16, false},
-    {3951, 100, false},  // B
+    {3951, 100, false},
     {0,16, false},
-    {3951, 100, false}, // B
+    {3951, 100, false},
     {0,16, false},
-    {3951, 100, false},  // B
+    {3951, 100, false},
     {0,16, false},
-    {3520, 100, false},  // A
+    {3520, 100, false},
     {0,132, false},
-    {3520, 100, false}, // A
+    {3520, 100, false},
     {0,16, false},
-    {3520, 100, false},  // A
+    {3520, 100, false},
     {0,16, false},
-    {2960, 100, false}, // F#
+    {2960, 100, false},
     {0,132, false},
-    {2960, 100, false},  // F#
+    {2960, 100, false},
     {0,180, false},
-    {3520, 300, true},  // A
+    {3520, 300, true},
     {0,16, false}
-    };
+};
 
-static const int game_over_notes[][3]={
-    {3136, 150, false}, // G
+static const int game_over_notes[][3] = {
+    {3136, 150, false},
     {0,16, false},
-    {2960, 150, false}, // F#
+    {2960, 150, false},
     {0,16, false},
-    {3136, 150, false}, // G
+    {3136, 150, false},
     {0,180, false},
-    {2960, 150, false}, // F#
+    {2960, 150, false},
     {0,16, false},
-    {2637, 150, false}, // E
+    {2637, 150, false},
     {0,16, false},
-    {2960, 150, false}, // F#
+    {2960, 150, false},
     {0,180, false},
-    {2637, 150, false}, // E
+    {2637, 150, false},
     {0,16, false},
-    {2349, 150, false}, // D
+    {2349, 150, false},
     {0,16, false},
-    {2637, 150, false}, // E
+    {2637, 150, false},
     {0,180, false},
-    {1975, 150, false}, // B
+    {1975, 150, false},
     {0,180, false},
-    {1975, 650, true}, // B
+    {1975, 650, true},
     {0,180, false}
 };
 
-static const int title_song_notes[][3]={
-    {1760, 333, false}, // A
-    {1975, 167, false}, // B
-    {2349, 500, false}, // D
-    {2960, 2667, false}, // F#
-    
-    {3951, 150, false}, // B
-    {0,16, false},
-    {3951, 150, false},  // B
-    {0,16, false},
-    {3951, 150, false}, // B
-    {0,16, false},
-    {3951, 150, false},  // B
-    {0,16, false},
-    {3520, 150, false},  // A
-    {0,180, false},
-    {3520, 150, false}, // A
-    {0,16, false},
-    {3520, 150, false},  // A
-    {0,16, false},
-    {2960, 150, false}, // F#
-    {0,180, false},
-    {2960, 150, false},  // F#
-    {0,180, false},
-    {3520, 667, false},  // A
+static const int title_song_notes[][3] = {
+    {1760, 333, false},
+    {1975, 167, false},
+    {2349, 500, false},
+    {2960, 2667, false},
 
-    {2637, 2333, false}, // E
+    {3951, 150, false},
+    {0,16, false},
+    {3951, 150, false},
+    {0,16, false},
+    {3951, 150, false},
+    {0,16, false},
+    {3951, 150, false},
+    {0,16, false},
+    {3520, 150, false},
+    {0,180, false},
+    {3520, 150, false},
+    {0,16, false},
+    {3520, 150, false},
+    {0,16, false},
+    {2960, 150, false},
+    {0,180, false},
+    {2960, 150, false},
+    {0,180, false},
+    {3520, 667, false},
 
-    {3136, 150, false}, // G
+    {2637, 2333, false},
+
+    {3136, 150, false},
     {0,16, false},
-    {2960, 150, false}, // F#
+    {2960, 150, false},
     {0,16, false},
-    {3136, 150, false}, // G
+    {3136, 150, false},
     {0,180, false},
-    {2960, 150, false}, // F#
+    {2960, 150, false},
     {0,16, false},
-    {2637, 150, false}, // E
+    {2637, 150, false},
     {0,16, false},
-    {2960, 150, false}, // F#
+    {2960, 150, false},
     {0,180, false},
-    {2637, 150, false}, // E
+    {2637, 150, false},
     {0,16, false},
-    {2349, 150, false}, // D
+    {2349, 150, false},
     {0,16, false},
-    {2637, 150, false}, // E
+    {2637, 150, false},
     {0,180, false},
-    {1975, 150, false}, // B
+    {1975, 150, false},
     {0,180, false},
-    {1975, 667, false}, // B
+    {1975, 667, false},
     {0,4333, false},
 
-    {1760, 140, false}, // A
+    {1760, 140, false},
     {0,10,false},
-    {1760, 140, false}, // A
+    {1760, 140, false},
     {0,10,false},
-    {1975, 140, false}, // B
+    {1975, 140, false},
     {0,10,false},
-    {1975, 140, false}, // B
+    {1975, 140, false},
     {0,10,false},
-    {2349, 140, false}, // B
+    {2349, 140, false},
     {0,160,false},
 
-    {2960,450,false}, // F#
-    {2637,450,false}, // E
-    {2349,450,false}, // D
-    {2637,150,false}, // E
-    {2960,300,false}, // F#
-    {2637,150,false}, // E
-    {2960,150,false}, // F#
+    {2960,450,false},
+    {2637,450,false},
+    {2349,450,false},
+    {2637,150,false},
+    {2960,300,false},
+    {2637,150,false},
+    {2960,150,false},
 
-    {3951, 140, false}, // B
+    {3951, 140, false},
     {0,10, false},
-    {3951, 140, false},  // B
+    {3951, 140, false},
     {0,10, false},
-    {3951, 140, false}, // B
+    {3951, 140, false},
     {0,10, false},
-    {3951, 140, false},  // B
+    {3951, 140, false},
     {0,10, false},
-    {3520, 140, false},  // A
+    {3520, 140, false},
     {0,160, false},
-    {3520, 140, false}, // A
+    {3520, 140, false},
     {0,10, false},
-    {3520, 140, false},  // A
+    {3520, 140, false},
     {0,10, false},
-    {2960, 140, false}, // F#
+    {2960, 140, false},
     {0,10, false},
-    {3951,150,false}, // B 
-    {2960, 140, false},  // F#
+    {3951,150,false},
+    {2960, 140, false},
     {0,160, false},
-    {3520, 300, false},  // A
+    {3520, 300, false},
 
-    {3951,300,false}, // B
-    {2960,450,false}, // F#
-    {2637,450,false}, // E
-    {2349,450,false}, // D
-    {2349,450, false}, // B
-    {1760, 140, false}, // A
+    {3951,300,false},
+    {2960,450,false},
+    {2637,450,false},
+    {2349,450,false},
+    {2349,450, false},
+    {1760, 140, false},
     {0,10,false},
-    {1975, 150, false}, // B
+    {1975, 150, false},
 
-    {3136, 140, false}, // G
+    {3136, 140, false},
     {0,10, false},
-    {2960, 140, false}, // F#
+    {2960, 140, false},
     {0,10, false},
-    {3136, 140, false}, // G
+    {3136, 140, false},
     {0,160, false},
-    {2960, 140, false}, // F#
+    {2960, 140, false},
     {0,10, false},
-    {2637, 140, false}, // E
+    {2637, 140, false},
     {0,10, false},
-    {2960, 140, false}, // F#
+    {2960, 140, false},
     {0,160, false},
-    {2637, 140, false}, // E
+    {2637, 140, false},
     {0,10, false},
-    {2349, 140, false}, // D
+    {2349, 140, false},
     {0,10, false},
-    {2637, 140, false}, // E
+    {2637, 140, false},
     {0,160, false},
-    {1975, 140, false}, // B
+    {1975, 140, false},
     {0,160, false},
-    {1975, 667, false}, // B
-    {0,4333, false},
-    };
+    {1975, 667, false},
+    {0,4333, false}
+};
 
-static const int points_notes[][3]={
+static const int points_notes[][3] = {
     {1760,75,false},
     {1975,75,false},
     {2349,75,false},
@@ -184,160 +186,191 @@ static const int points_notes[][3]={
     {2489,75,false},
     {1975,75,false},
     {2217,75,false},
-    {2637,75,false},
+    {2637,75,false}
 };
 
-static const int detected_notes[][3]={
+static const int detected_notes[][3] = {
     {1975,75,false},
-    {2673,250,true},
+    {2673,250,true}
 };
 
 namespace buzzer
+{
+    enum State
     {
-        enum State
+        OFF,
+        IDLE,
+        TITLE,
+        DETECTED,
+        READY,
+        POINTS,
+        FINISHED
+    };
+
+    State _state = OFF;
+    State _previousstate = OFF;
+
+    static int current_note = 0;
+    static unsigned long note_start = 0;
+    static bool playing_note = false;
+    static bool found_player = false;
+    static bool gamestarted = false;
+
+    static const int (*current_song)[3] = nullptr;
+    static int current_song_size = 0;
+
+    void play_song(const int song[][3], int song_size, bool loop)
+    {
+        if (current_song != song)
         {
-            OFF,
-            IDLE,
-            TITLE,
-            DETECTED,
-            READY,
-            POINTS,
-            FINISHED
-        };
+            AX_BuzzerOFF();
 
-        State _state = IDLE;
-        State _previousstate = _state;
+            current_song = song;
+            current_song_size = song_size;
 
-        // Playback variables
-        static int current_note = 0;
-        static unsigned long note_start = 0;
-        static unsigned long last_vibrato_update = 0;
-        static bool playing_note = false;
+            current_note = 0;
+            playing_note = false;
+        }
 
-        static const int (*current_song)[3] = nullptr;
-        static int current_song_size = 0;
+        unsigned long now = millis();
 
-        void play_song(const int song[][3], int song_size, bool loop)
+        // Song finished
+        if (current_note >= current_song_size)
         {
-            constexpr float VIBRATO_DEPTH = 15.0f;
-            constexpr float VIBRATO_SPEED = 6.0f;
-            constexpr unsigned long UPDATE_INTERVAL = 5;
-
-            // Select a new song
-            if (current_song != song)
+            if (loop)
             {
-                AX_BuzzerOFF();
-
-                current_song = song;
-                current_song_size = song_size;
-
                 current_note = 0;
                 playing_note = false;
             }
-
-            unsigned long now = millis();
-
-            // Song finished
-            if (current_note >= current_song_size)
-            {
-                if (loop)
-                {
-                    current_note = 0;
-                    playing_note = false;
-                }
-                else
-                {
-                    AX_BuzzerOFF();
-
-                    current_song = nullptr;
-                    current_song_size = 0;
-                    current_note = 0;
-                    playing_note = false;
-
-                    _state = IDLE;
-                    return;
-                }
-            }
-
-            // Start note
-            if (!playing_note)
-            {
-                note_start = now;
-                last_vibrato_update = now;
-                playing_note = true;
-
-                if (current_song[current_note][0] == 0)
-                {
-                    AX_BuzzerOFF();
-                    return;
-                }
-
-                if (!current_song[current_note][2])
-                {
-                    AX_BuzzerON(
-                        current_song[current_note][0],
-                        current_song[current_note][1]
-                    );
-                    return;
-                }
-            }
-
-            // Check duration
-            if (now - note_start >= current_song[current_note][1])
+            else
             {
                 AX_BuzzerOFF();
-                current_note++;
+
+                current_song = nullptr;
+                current_song_size = 0;
+                current_note = 0;
                 playing_note = false;
+
+                _state = IDLE;
+                return;
+            }
+        }
+
+        // Start note
+        if (!playing_note)
+        {
+            note_start = now;
+            playing_note = true;
+
+            if (current_song[current_note][0] == 0)
+            {
+                AX_BuzzerOFF();
                 return;
             }
 
-            // Vibrato
-            if (current_song[current_note][0] != 0 &&
-                current_song[current_note][2] &&
-                now - last_vibrato_update >= UPDATE_INTERVAL)
-            {
-                last_vibrato_update = now;
+            AX_BuzzerON(
+                current_song[current_note][0],
+                current_song[current_note][1]
+            );
 
-                float elapsed = (now - note_start) / 1000.0f;
-
-                float modulation = sin(
-                    2.0f * PI * VIBRATO_SPEED * elapsed
-                );
-
-                int frequency = current_song[current_note][0] +
-                    (int)(VIBRATO_DEPTH * modulation);
-
-                AX_BuzzerON(frequency, 10);
-            }
+            return;
         }
-        void begin()
+
+        // Check duration
+        if (now - note_start >= current_song[current_note][1])
         {
-            _state = TITLE;
-            Serial.println("FEATURE READY : AX_BUZZER");
-        }
-        void update()
-        {   
-            switch (_state){
-                case OFF:
-                break;
-                case IDLE:
-                break;
-                case TITLE:
-                play_song(title_song_notes,120,true);
-                break;
-                case DETECTED:
-                play_song(detected_notes,2,false);
-                break;
-                case READY:
-                play_song(game_start_notes,19,false);
-                break;
-                case POINTS:
-                play_song(points_notes,9,false);
-                break;
-                case FINISHED:
-                play_song(game_over_notes,21,false);
-                break;
-
-            }
+            AX_BuzzerOFF();
+            current_note++;
+            playing_note = false;
+            return;
         }
     }
+
+    void begin()
+    {
+        Serial.println("FEATURE READY : AX_BUZZER");
+    }
+
+    void checkpoint_sfx()
+    {
+        _state = POINTS;
+    }
+    void stop()
+    {
+        AX_BuzzerOFF();
+
+        current_song = nullptr;
+        current_song_size = 0;
+        current_note = 0;
+        playing_note = false;
+
+        _state = OFF;
+    }
+    void update()
+    {   
+        Serial.println(_state);
+        if (robot_state::robot_current_state == robot_state::VEILLE)
+        {
+            _state = TITLE;
+        }
+
+        if (robot_state::robot_current_state == robot_state::FIN_JEU)
+        {
+            _state = FINISHED;
+        }
+
+        if (robot_state::robot_current_state == robot_state::EN_JEU)
+        {
+            if (found_player and _state != DETECTED)
+            {
+                if (not gamestarted and _state != READY)
+                {
+                    _state = READY;
+                }
+            }
+            else
+            {
+                if (pi_comm::tracking_state == pi_comm::FOUND)
+                {
+                    _state = DETECTED;
+                }
+                else
+                {   
+                    stop();
+                    _state = IDLE;
+                }
+            }
+        }
+
+        switch (_state)
+        {
+            case OFF:
+                break;
+
+            case IDLE:
+                AX_BuzzerOFF();
+                break;
+
+            case TITLE:
+                play_song(title_song_notes, 120, true);
+                break;
+
+            case DETECTED:
+                found_player = true;
+                play_song(detected_notes, 2, false);
+                break;
+
+            case READY:
+                play_song(game_start_notes, 19, false);
+                break;
+
+            case POINTS:
+                play_song(points_notes, 9, false);
+                break;
+
+            case FINISHED:
+                play_song(game_over_notes, 21, false);
+                break;
+        }
+    }
+}

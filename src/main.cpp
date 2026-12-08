@@ -8,34 +8,36 @@
 #include <features/turret_shooting.h>
 #include <features/sas_control.h>
 #include <features/lcd_screen.h>
+//#include <features/buzzer.h>
 
 
 
 void setup()
 {
   BoardInit();
+  lcd_screen::begin();
   robot_state::begin();
   button_code::begin(13);
-  lcd_screen::begin();
-  turret_shooting::begin();
-  //sas_control::begin();
+  turret_shooting::begin(11, 10);
+  sas_control::begin(34, 35);
+  //buzzer::begin();
   // random_turret_aiming::begin();
-  // robot_state::skip_to_game();
-  // detect_ball::begin();
+  //robot_state::skip_to_game();
 }
 
 auto angle_sum = 0;
 
 void loop()
 {
+
   //Serial.println("Loop running");
   button_code::update();
   robot_state::update();
+  sas_control::update();
   turret_shooting::update();
   lcd_screen::update(robot_state::score);
+  //buzzer::update();
 
-  // robot_state::update();
-  // turret_shooting::update();
 /*   robot_state::update();
   button_code::update();
 
