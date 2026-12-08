@@ -4,7 +4,7 @@ import pickle
 import struct
 import time
 import numpy as np
-HOST = "192.168.137.81"  # Ip du serveur
+HOST = "192.168.137.252"  # Ip du serveur
 PORT = 65432  # Port du serveur
 
 
