@@ -40,3 +40,45 @@ On peut télécharger : sudo apt install fswebcam
 Pour prendre des images avec le terminal : fswebcam -r 1280x720 --no-banner image1.jp
 
 Important : installer cette version d'OpenCV : pip install opencv-python-headless
+
+## CRON
+ligne de teste : 
+```
+    bash -c "source /home/balle/vision_venv/bin/activate && python /home/balle/code/stream_two_way.py"
+```
+
+touch start_vision.sh
+
+sudo nano start_vision.sh
+
+```
+#!/bin/bash
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
+LOG="/home/balle/code/cron.log"
+
+echo "=== Démarrage start_vision.sh : $(date) ===" >> "$LOG"
+
+while true; do
+    ssid=$(iwgetid -r 2>/dev/null)
+    ip=$(hostname -I | awk '{print $1}')
+    echo "$(date) | ssid='$ssid' | ip='$ip'" >> "$LOG"
+
+    if { [ "$ssid" = "vision" ] || [ "$ssid" = "RAPHAEL_6598" ]; } && [ -n "$ip" ]; then
+        echo "$(date) | Connexion OK, lancement de stream_two_way.py" >> "$LOG"
+        break
+    fi
+    sleep 2
+done
+
+cd /home/balle/code || exit 1
+exec /home/balle/vision_venv/bin/python /home/balle/code/stream_two_way.py >> "$LOG" 2>&1
+
+```
+chmod +x /home/balle/code/start_vision.sh
+
+/home/balle/code/start_vision.sh
+crontab -e
+
+enuite on ajoute : @reboot /home/balle/code/start_vision.sh
+
+sudo reboot

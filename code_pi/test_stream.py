@@ -5,7 +5,7 @@ import struct
 
 
 client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-client_socket.connect(('192.168.137.81', 8888))  
+client_socket.connect(('192.168.137.81', 65432))  
 data = b""
 payload_size = struct.calcsize("Q")
 
