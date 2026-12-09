@@ -13,20 +13,18 @@ import socket
 import pickle
 import struct
 
-HOST = "192.168.137.81"  # Ip du serveur
-PORT = 65432  # Port du serveur
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client_socket.connect(('192.168.137.74', 65432))
 
 
-
-client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-client.connect((HOST, PORT))
+def send_position(position):
+    client_socket.send(f"{position}\n".encode("utf-8"))
 
 def get_img():
     data = b""
     payload_size = struct.calcsize("Q")
-    #print(payload_size)
     while len(data) < payload_size:
-        packet =  client.recv(4 * 1024)  # 4K buffer size
+        packet = client_socket.recv(4 * 1024)  # 4K buffer size
         if not packet:
             break
         data += packet
@@ -35,20 +33,18 @@ def get_img():
     packed_msg_size = data[:payload_size]
     data = data[payload_size:]
     msg_size = struct.unpack("Q", packed_msg_size)[0]
+    print(len(data))
+    print("msg_size:", msg_size)
     while len(data) < msg_size:
-        data +=  client.recv(4 * 1024)  # 4K buffer size
+            packet = client_socket.recv(4096)
+            if not packet:
+                raise ConnectionError("Connexion fermée avant la fin de l'image")
+            data += packet
     frame_data = data[:msg_size]
     data = data[msg_size:]
-    frame = cv2.imdecode(
-    np.frombuffer(frame_data, dtype=np.uint8),
-    cv2.IMREAD_COLOR
-)
     arr = np.frombuffer(frame_data, dtype=np.uint8)
-    frame = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-    return frame
-
-def send_position(position):
-    client.send(f"{position}\n".encode("utf-8"))
+    img_cv = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    return img_cv
 
 def detect(bbox, first_frame):
     first_turn = True

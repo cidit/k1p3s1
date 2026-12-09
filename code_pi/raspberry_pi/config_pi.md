@@ -86,7 +86,7 @@ enuite on ajoute : @reboot /home/balle/code/start_vision.sh
 sudo reboot
 
 sudo apt update
-sudo apt install -y python3-picamera2
+sudo apt install python3-picamera2 --no-install-recommends
 
 python3 -m venv --system-site-packages vision_venv
 
