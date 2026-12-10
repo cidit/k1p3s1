@@ -4,7 +4,7 @@ import struct
 import numpy as np
 
 client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-client_socket.connect(('192.168.137.197', 65432))
+client_socket.connect(('192.168.137.74', 65432))
 
 
 def send_position(position):
