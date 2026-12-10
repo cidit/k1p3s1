@@ -23,12 +23,12 @@ namespace pi_comm
         return last_command_time + CONNECTION_TIMEOUT_DETECT < millis();
     }
 
-    void setup()
+    void begin()
     {
         Serial3.begin(115200);
     }
 
-    void loop()
+    void update()
     {
         _comm.refresh();
 

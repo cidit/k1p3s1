@@ -20,31 +20,37 @@ client_socket.connect(('192.168.137.74', 65432))
 def send_position(position):
     client_socket.send(f"{position}\n".encode("utf-8"))
 
+rx_buf = b""
+
 def get_img():
-    data = b""
-    payload_size = struct.calcsize("Q")
-    while len(data) < payload_size:
-        packet = client_socket.recv(4 * 1024)  # 4K buffer size
+    global rx_buf
+    payload_size = struct.calcsize("<Q")
+
+    while len(rx_buf) < payload_size:
+        packet = client_socket.recv(4096)
         if not packet:
-            break
-        data += packet
-    if not data:
-        return
-    packed_msg_size = data[:payload_size]
-    data = data[payload_size:]
-    msg_size = struct.unpack("Q", packed_msg_size)[0]
-    print(len(data))
-    print("msg_size:", msg_size)
-    while len(data) < msg_size:
-            packet = client_socket.recv(4096)
-            if not packet:
-                raise ConnectionError("Connexion fermée avant la fin de l'image")
-            data += packet
-    frame_data = data[:msg_size]
-    data = data[msg_size:]
+            return None
+        rx_buf += packet
+
+    packed_msg_size = rx_buf[:payload_size]
+    rx_buf = rx_buf[payload_size:]
+    msg_size = struct.unpack("<Q", packed_msg_size)[0]
+
+    # Un JPEG ESP32 dépasse rarement quelques centaines de Ko
+    if msg_size == 0 or msg_size > 1_000_000:
+        raise ValueError(f"msg_size anormal ({msg_size}) : flux TCP désynchronisé")
+
+    while len(rx_buf) < msg_size:
+        packet = client_socket.recv(4096)
+        if not packet:
+            raise ConnectionError("Connexion fermée avant la fin de l'image")
+        rx_buf += packet
+
+    frame_data = rx_buf[:msg_size]
+    rx_buf = rx_buf[msg_size:]
+
     arr = np.frombuffer(frame_data, dtype=np.uint8)
-    img_cv = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-    return img_cv
+    return cv2.imdecode(arr, cv2.IMREAD_COLOR)
 
 def detect(bbox, first_frame):
     first_turn = True
@@ -130,6 +136,7 @@ def is_thumbs_up(landmarks):
 
 def start():
     download_model_if_missing()
+    print(1)
     yolo_model = YOLO("code_pi/vision_2/yolov8n.pt")
 
     base_options = python.BaseOptions(model_asset_path=MODEL_PATH)
@@ -141,6 +148,7 @@ def start():
     hand_detector = vision.HandLandmarker.create_from_options(options)
 
     while True:
+        print(2)
         frame = get_img()
         if frame is None:
             break
@@ -155,11 +163,13 @@ def start():
             tracker="bytetrack.yaml",
             verbose=False
         )
+        print(3)
 
         # Detect hands for locking trigger
         rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_frame)
         hand_results = hand_detector.detect(mp_image)
+        print(3.5)
 
         # Handle target lock trigger
         if hand_results.hand_landmarks:
@@ -177,6 +187,7 @@ def start():
                                     detect(bbox, rgb_frame)
 
         cv2.imshow("Target Location Tracker", frame)
+        print(4)
         send_position("Rien")
         key = cv2.waitKey(1) & 0xFF
         if key == ord('q'):
