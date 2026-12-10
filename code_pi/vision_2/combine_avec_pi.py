@@ -21,6 +21,7 @@ def send_position(position):
     client_socket.send(f"{position}\n".encode("utf-8"))
 
 def get_img():
+    print(1.1)
     data = b""
     payload_size = struct.calcsize("Q")
     while len(data) < payload_size:
@@ -34,6 +35,7 @@ def get_img():
     data = data[payload_size:]
     msg_size = struct.unpack("Q", packed_msg_size)[0]
     print(len(data))
+    print(1.2)
     print("msg_size:", msg_size)
     while len(data) < msg_size:
             packet = client_socket.recv(4096)
@@ -43,7 +45,9 @@ def get_img():
     frame_data = data[:msg_size]
     data = data[msg_size:]
     arr = np.frombuffer(frame_data, dtype=np.uint8)
+    print(1.35)
     img_cv = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    print(1.3)
     return img_cv
 
 def detect(bbox, first_frame):
@@ -130,6 +134,7 @@ def is_thumbs_up(landmarks):
 
 def start():
     download_model_if_missing()
+    print(1)
     yolo_model = YOLO("code_pi/vision_2/yolov8n.pt")
 
     base_options = python.BaseOptions(model_asset_path=MODEL_PATH)
@@ -141,6 +146,7 @@ def start():
     hand_detector = vision.HandLandmarker.create_from_options(options)
 
     while True:
+        print(2)
         frame = get_img()
         if frame is None:
             break
@@ -155,11 +161,13 @@ def start():
             tracker="bytetrack.yaml",
             verbose=False
         )
+        print(3)
 
         # Detect hands for locking trigger
         rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_frame)
         hand_results = hand_detector.detect(mp_image)
+        print(3.5)
 
         # Handle target lock trigger
         if hand_results.hand_landmarks:
@@ -177,6 +185,7 @@ def start():
                                     detect(bbox, rgb_frame)
 
         cv2.imshow("Target Location Tracker", frame)
+        print(4)
         send_position("Rien")
         key = cv2.waitKey(1) & 0xFF
         if key == ord('q'):
