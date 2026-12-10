@@ -13,7 +13,7 @@ namespace pi_comm
         DISCONNECTED
     };
     
-    Decodeur _comm(&Serial1);
+    Decodeur _comm(&Serial3);
     
     TrackingState tracking_state = LOST;
     uint32_t last_command_time = 0;
@@ -25,7 +25,7 @@ namespace pi_comm
 
     void setup()
     {
-        Serial1.begin(115200);
+        Serial3.begin(115200);
     }
 
     void loop()
@@ -35,7 +35,7 @@ namespace pi_comm
         if (_comm.isAvailable())
         {
             auto command = _comm.getCommandString();
-
+            Serial.println(_comm.getMessage());
             if (command == "OFFSET") {
                 offset = _comm.getArg(0);
                 tracking_state = FOUND;

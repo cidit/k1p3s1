@@ -9,7 +9,7 @@
 
 namespace trackingcontroller
 {
-    PidK  pidk {.p=0.0005,.i=0,.d=0.01};
+    PidK  pidk {.p=0.0006,.i=0,.d=0};
     PidContext pid = make_pid(pidk,0);
     TimerContext timer = make_timer(us_from_s(0.2),0);
     float output = 0;

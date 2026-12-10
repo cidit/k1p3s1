@@ -9,6 +9,7 @@
 #include <features/sas_control.h>
 #include <features/lcd_screen.h>
 //#include <features/buzzer.h>
+#include <features/tracking.h>
 
 
 
@@ -19,7 +20,9 @@ void setup()
   robot_state::begin();
   button_code::begin(13);
   turret_shooting::begin(11, 10);
-  sas_control::begin(34, 35);
+  sas_control::begin(40, 41);
+  pi_comm::setup();
+  trackingcontroller::begin();
   //buzzer::begin();
   // random_turret_aiming::begin();
   //robot_state::skip_to_game();
@@ -36,6 +39,8 @@ void loop()
   sas_control::update();
   turret_shooting::update();
   lcd_screen::update(robot_state::score);
+  pi_comm::loop();
+  trackingcontroller::update();
   //buzzer::update();
 
 /*   robot_state::update();
