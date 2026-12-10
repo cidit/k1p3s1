@@ -4,7 +4,7 @@ import pickle
 import struct
 import time
 import numpy as np
-HOST = "192.168.137.22"  # Ip du serveur
+HOST = "192.168.137.74"  # Ip du serveur
 PORT = 65432  # Port du serveur
 
 
@@ -37,7 +37,6 @@ def get_img():
     arr = np.frombuffer(frame_data, dtype=np.uint8)
     frame = cv2.imdecode(arr, cv2.IMREAD_COLOR)
     return frame
-
 
 
 def send_position(position):
